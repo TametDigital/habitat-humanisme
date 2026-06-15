@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Bénévoles — Habitat & Humanisme RH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:      #1B3A6B;
+  --blue-dk:   #122852;
+  --blue-lt:   #E8EFF8;
+  --blue-mid:  #7D9DC5;
+  --orange:    #E8652A;
+  --orange-dk: #C04E18;
+  --orange-lt: #FDF0EA;
+  --cyan:      #00AEEF;
+  --cyan-lt:   #E5F6FD;
+  --sand:      #F5C27A;
+  --sand-lt:   #FEF6E9;
+  --ink:       #1A1A1A;
+  --mid:       #5A5A5A;
+  --light:     #9A9A9A;
+  --pale:      #C8C8C8;
+  --cream-0:   #FDFCFA;
+  --cream-1:   #F6F4EF;
+  --cream-2:   #EAE7E0;
+  --cream-3:   #D8D4CB;
+  --white:     #FFFFFF;
+  --sidebar-w: 248px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream-1);
+  min-height: 100vh;
+  display: flex;
+  color: var(--ink);
+}
+
+/* ══════════ SIDEBAR ══════════ */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--blue);
+  display: flex; flex-direction: column; flex-shrink: 0;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+}
+.sidebar-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.sidebar-logo img {
+  width: 160px; height: auto;
+  filter: brightness(0) invert(1);
+}
+.sidebar-logo-sub {
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4);
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
+
+.sidebar-section { padding: 14px 12px 4px; }
+.sidebar-section-lbl {
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.3);
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 0 8px; margin-bottom: 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.55);
+  cursor: pointer; transition: all 0.18s; margin-bottom: 2px;
+}
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,0.12); color: #fff; font-weight: 600; }
+.nav-item .nav-ico { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-item .nav-badge {
+  margin-left: auto; background: var(--orange);
+  color: #fff; border-radius: 20px; padding: 1px 8px;
+  font-size: 11px; font-weight: 700;
+}
+.nav-item .nav-badge.blue { background: rgba(255,255,255,0.2); color: #fff; }
+.nav-item .nav-badge.sand { background: var(--sand); color: var(--blue); }
+
+.sidebar-footer {
+  margin-top: auto; padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; gap: 10px;
+}
+.sidebar-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; color: #fff; font-weight: 700;
+}
+.sidebar-user-name { font-size: 13px; font-weight: 600; color: #fff; }
+.sidebar-user-role { font-size: 11px; color: rgba(255,255,255,0.45); }
+
+/* ══════════ MAIN ══════════ */
+.main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+.topbar {
+  background: var(--white); border-bottom: 1.5px solid var(--cream-2);
+  padding: 14px 32px; display: flex; align-items: center; gap: 14px;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: var(--blue); flex: 1; }
+.topbar-search {
+  background: var(--cream-0); border: 1.5px solid var(--cream-2);
+  border-radius: 12px; padding: 9px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink);
+  width: 240px; outline: none; transition: border-color 0.2s;
+}
+.topbar-search:focus { border-color: var(--blue); }
+.topbar-search::placeholder { color: var(--pale); }
+.topbar-btn {
+  background: var(--orange); border: none; border-radius: 12px;
+  padding: 10px 20px; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600; color: #fff; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 3px 14px rgba(232,101,42,0.32); transition: all 0.18s;
+}
+.topbar-btn:hover { background: var(--orange-dk); }
+
+/* ══════════ PAGES ══════════ */
+.page { padding: 24px 32px; flex: 1; }
+.page.hidden { display: none; }
+
+/* ══════════ KPI ══════════ */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.kpi-card {
+  background: var(--white); border: 1.5px solid var(--cream-2);
+  border-radius: 18px; padding: 20px 22px;
+  box-shadow: 0 2px 10px rgba(26,26,26,0.04);
+}
+.kpi-label { font-size: 11px; font-weight: 700; color: var(--light); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
+.kpi-value { font-family: 'Lora', serif; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1; }
+.kpi-sub { font-size: 12px; color: var(--light); margin-top: 6px; display: flex; align-items: center; gap: 5px; }
+.kpi-sub .up   { color: var(--cyan); font-weight: 600; }
+.kpi-sub .warn { color: var(--orange); font-weight: 600; }
+.kpi-icon { float: right; font-size: 26px; margin-top: -4px; opacity: 0.55; }
+
+/* ══════════ FILTRES ══════════ */
+.filters-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
+.f-pill {
+  background: var(--white); border: 1.5px solid var(--cream-2);
+  border-radius: 50px; padding: 7px 16px;
+  font-size: 13px; font-weight: 600; color: var(--mid);
+  cursor: pointer; transition: all 0.18s;
+  display: flex; align-items: center; gap: 6px;
+}
+.f-pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+.f-pill.active { background: var(--blue-lt); border-color: var(--blue); color: var(--blue); }
+.f-pill.orange.active { background: var(--orange-lt); border-color: var(--orange); color: var(--orange-dk); }
+.f-pill.sand.active { background: var(--sand-lt); border-color: var(--sand); color: #9a6a00; }
+.f-count { font-size: 11px; background: var(--cream-2); border-radius: 20px; padding: 1px 7px; }
+.f-pill.active .f-count { background: rgba(0,0,0,0.1); }
+.filters-bar-sep { width: 1px; height: 28px; background: var(--cream-2); }
+
+/* ══════════ TABLE ══════════ */
+.table-wrap {
+  background: var(--white); border: 1.5px solid var(--cream-2);
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(26,26,26,0.04);
+}
+.table-head {
+  display: grid;
+  grid-template-columns: 32px 220px 130px 170px 120px 110px 100px 80px;
+  padding: 12px 20px;
+  background: var(--cream-0); border-bottom: 1.5px solid var(--cream-2);
+  font-size: 11px; font-weight: 700; color: var(--light);
+  text-transform: uppercase; letter-spacing: 0.6px;
+  align-items: center; gap: 8px;
+}
+.table-row {
+  display: grid;
+  grid-template-columns: 32px 220px 130px 170px 120px 110px 100px 80px;
+  padding: 13px 20px; border-bottom: 1px solid var(--cream-1);
+  align-items: center; gap: 8px;
+  transition: background 0.15s; cursor: pointer;
+}
+.table-row:last-child { border-bottom: none; }
+.table-row:hover { background: var(--cream-0); }
+.table-row.selected { background: var(--blue-lt); }
+
+.row-check {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 2px solid var(--cream-3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: transparent; transition: all 0.15s; flex-shrink: 0;
+}
+.table-row.selected .row-check { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.row-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.row-avatar {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+}
+.row-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-age  { font-size: 12px; color: var(--light); }
+
+.row-statut { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.row-statut.new    { background: var(--sand-lt);   color: #9a6a00; }
+.row-statut.review { background: var(--orange-lt); color: var(--orange-dk); }
+.row-statut.ok     { background: var(--cyan-lt);   color: #0070a0; }
+.row-statut.wait   { background: var(--cream-1);   color: var(--light); border: 1px solid var(--cream-2); }
+.row-statut::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.mission-tag {
+  display: inline-block; background: var(--cream-1);
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 12px; font-weight: 500; color: var(--mid);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;
+}
+.mission-tag.blue { background: var(--blue-lt); color: var(--blue); }
+
+.row-dispo { font-size: 12px; color: var(--mid); }
+.row-dispo strong { font-weight: 600; color: var(--ink); }
+.row-zone  { font-size: 12px; color: var(--mid); }
+.row-date  { font-size: 12px; color: var(--light); }
+
+.row-actions { display: flex; gap: 6px; }
+.act-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--cream-2);
+  background: var(--cream-1); cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; color: var(--mid);
+}
+.act-btn:hover     { border-color: var(--blue); background: var(--blue-lt); color: var(--blue); }
+.act-btn.red:hover { border-color: var(--orange); background: var(--orange-lt); color: var(--orange-dk); }
+
+.table-pagination {
+  padding: 14px 20px; background: var(--cream-0);
+  border-top: 1.5px solid var(--cream-2);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; color: var(--light);
+}
+.pag-btns { display: flex; gap: 6px; }
+.pag-btn {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1.5px solid var(--cream-2); background: var(--white);
+  font-size: 13px; font-weight: 600; color: var(--mid);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.pag-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.pag-btn:hover:not(.active) { border-color: var(--blue); color: var(--blue); }
+
+/* ══════════ FICHE DÉTAIL ══════════ */
+.detail-overlay {
+  position: fixed; inset: 0; background: rgba(18,40,82,0.45);
+  z-index: 200; display: flex; align-items: center; justify-content: flex-end;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.detail-overlay.visible { opacity: 1; pointer-events: all; }
+.detail-panel {
+  width: 460px; height: 100vh; background: var(--white);
+  overflow-y: auto; display: flex; flex-direction: column;
+  transform: translateX(40px); transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+  box-shadow: -12px 0 60px rgba(26,26,26,0.12);
+}
+.detail-overlay.visible .detail-panel { transform: translateX(0); }
+
+.detail-hero {
+  padding: 28px 28px 20px;
+  background: linear-gradient(140deg, var(--blue-dk), var(--blue));
+  position: relative; overflow: hidden;
+}
+.detail-hero::after { content: '🏠'; position: absolute; right: 20px; top: 16px; font-size: 48px; opacity: 0.15; }
+.detail-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); border: none; color: #fff;
+  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s; z-index: 2;
+}
+.detail-close:hover { background: rgba(255,255,255,0.28); }
+.detail-avatar-lg {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; color: #fff;
+  margin-bottom: 12px; border: 3px solid rgba(255,255,255,0.35);
+}
+.detail-name { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: #fff; line-height: 1.2; }
+.detail-meta { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+.detail-body { flex: 1; padding: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+.d-section-label { font-size: 11px; font-weight: 700; color: var(--light); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
+.d-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.d-info-card { background: var(--cream-0); border: 1.5px solid var(--cream-2); border-radius: 12px; padding: 12px 14px; }
+.d-info-label { font-size: 11px; color: var(--light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.d-info-value { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.d-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.d-tag { border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+.d-tag.blue   { background: var(--blue-lt);   color: var(--blue); }
+.d-tag.orange { background: var(--orange-lt); color: var(--orange-dk); }
+.d-tag.sand   { background: var(--sand-lt);   color: #9a6a00; }
+.d-tag.cream  { background: var(--cream-1);   color: var(--mid); border: 1px solid var(--cream-2); }
+.d-mot-text {
+  background: var(--cream-0); border: 1.5px solid var(--cream-2);
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 14px; color: var(--mid); line-height: 1.6; font-style: italic;
+}
+.d-footer {
+  padding: 16px 28px; border-top: 1.5px solid var(--cream-2);
+  display: flex; gap: 10px;
+}
+.d-btn-cta {
+  flex: 1; background: var(--orange); border: none; border-radius: 14px;
+  padding: 14px; font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(232,101,42,0.32); transition: all 0.18s;
+}
+.d-btn-cta:hover { background: var(--orange-dk); }
+.d-btn-ghost {
+  background: var(--cream-1); border: 1.5px solid var(--cream-2);
+  border-radius: 14px; padding: 14px 18px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+  color: var(--mid); cursor: pointer; transition: all 0.18s;
+}
+.d-btn-ghost:hover { border-color: var(--orange); color: var(--orange-dk); background: var(--orange-lt); }
+
+/* ══════════ STATS ══════════ */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--white); border: 1.5px solid var(--cream-2);
+  border-radius: 18px; padding: 20px 22px;
+  box-shadow: 0 2px 10px rgba(26,26,26,0.04);
+}
+.stat-card-title { font-size: 14px; font-weight: 600; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-item { display: flex; flex-direction: column; gap: 4px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--mid); }
+.bar-meta strong { color: var(--ink); font-weight: 600; }
+.bar-track { height: 8px; background: var(--cream-2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 8px; border-radius: 4px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+.bar-fill.blue   { background: var(--blue); }
+.bar-fill.orange { background: var(--orange); }
+.bar-fill.cyan   { background: var(--cyan); }
+.bar-fill.mid    { background: var(--cream-3); }
+.donut-wrap { display: flex; align-items: center; gap: 20px; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.donut-leg-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mid); }
+.donut-leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ══════════ MISSIONS PAGE ══════════ */
+.edit-mission-btn {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1.5px solid var(--cream-2); background: var(--cream-1);
+  font-size: 14px; cursor: pointer; color: var(--mid);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; opacity: 0;
+}
+.mission-card-wrap:hover .edit-mission-btn { opacity: 1; }
+.edit-mission-btn:hover { border-color: var(--blue); background: var(--blue-lt); color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <img src="https://www.habitat-humanisme.org/wp-content/themes/hh/assets/img/global/logo.svg"
+         alt="Habitat & Humanisme"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <!-- Fallback SVG blanc -->
+    <svg viewBox="0 0 230 72" xmlns="http://www.w3.org/2000/svg" style="width:160px;height:auto;display:none;">
+      <path d="M8 40 L34 13 L60 40 L60 64 Q60 68 56 68 L12 68 Q8 68 8 64 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M5 41 L34 10 L63 41" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="28" cy="44" r="5" fill="rgba(255,255,255,0.7)"/>
+      <path d="M21 68 Q21 55 28 55 Q35 55 35 68" fill="rgba(255,255,255,0.7)"/>
+      <circle cx="44" cy="47" r="3.8" fill="rgba(255,255,255,0.7)"/>
+      <path d="M38 68 Q38 57 44 57 Q50 57 50 68" fill="rgba(255,255,255,0.7)"/>
+      <text x="74" y="37" font-family="'DM Sans',Arial,sans-serif" font-size="23" font-weight="700" fill="#fff">habitat &amp;</text>
+      <text x="74" y="63" font-family="'DM Sans',Arial,sans-serif" font-size="23" font-weight="700" fill="#fff">humanisme</text>
+    </svg>
+    <span class="sidebar-logo-sub">Espace RH Bénévoles</span>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-lbl">Gestion</div>
+    <div class="nav-item active" onclick="showPage('candidatures',this)">
+      <span class="nav-ico">👥</span> Candidatures
+      <span class="nav-badge" id="badgeCandidatures">20</span>
+    </div>
+    <div class="nav-item" onclick="showPage('stats',this)">
+      <span class="nav-ico">📊</span> Statistiques
+    </div>
+    <div class="nav-item" onclick="showPage('missions',this)">
+      <span class="nav-ico">📋</span> Catalogue missions
+      <span class="nav-badge sand">3</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-lbl">Filtres rapides</div>
+    <div class="nav-item" onclick="filterStatus('new');showPage('candidatures',document.querySelector('.nav-item'))">
+      <span class="nav-ico">🆕</span> À traiter
+      <span class="nav-badge sand">9</span>
+    </div>
+    <div class="nav-item" onclick="filterStatus('review');showPage('candidatures',document.querySelector('.nav-item'))">
+      <span class="nav-ico">🔍</span> En cours
+      <span class="nav-badge blue">5</span>
+    </div>
+    <div class="nav-item" onclick="filterStatus('ok');showPage('candidatures',document.querySelector('.nav-item'))">
+      <span class="nav-ico">✅</span> Validés
+      <span class="nav-badge">6</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-avatar">SC</div>
+    <div>
+      <div class="sidebar-user-name">Sophie Castres</div>
+      <div class="sidebar-user-role">Resp. bénévoles</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Candidatures bénévoles</div>
+    <input class="topbar-search" type="text" placeholder="🔍 Rechercher un bénévole…" oninput="filterSearch(this.value)">
+    <div class="topbar-btn" style="background:var(--cream-1);border:1.5px solid var(--cream-2);color:var(--mid);box-shadow:none;font-weight:500;" id="filterAllBtn" onclick="filterStatus('all')">Tous ▼</div>
+    <button class="topbar-btn" onclick="exportCsv()">⬇ Exporter CSV</button>
+  </div>
+
+  <!-- ══ PAGE CANDIDATURES ══ -->
+  <div class="page" id="pageCandidatures">
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-label">Total reçues</div>
+        <div class="kpi-value">20</div>
+        <div class="kpi-sub"><span class="up">↑ +5</span> cette semaine</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⏳</div>
+        <div class="kpi-label">À traiter</div>
+        <div class="kpi-value" style="color:var(--orange)">9</div>
+        <div class="kpi-sub"><span class="warn">⚠ 3</span> depuis +48h</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-label">Validés</div>
+        <div class="kpi-value" style="color:var(--cyan)">6</div>
+        <div class="kpi-sub"><span class="up">30%</span> de conversion</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🗺️</div>
+        <div class="kpi-label">Régions couvertes</div>
+        <div class="kpi-value">6</div>
+        <div class="kpi-sub">sur 7 régions cibles</div>
+      </div>
+    </div>
+
+    <div class="filters-bar" id="filtersBar">
+      <div class="f-pill active" onclick="filterStatus('all')">Tous <span class="f-count">20</span></div>
+      <div class="f-pill sand" onclick="filterStatus('new')">🆕 À traiter <span class="f-count">9</span></div>
+      <div class="f-pill orange" onclick="filterStatus('review')">🔍 En cours <span class="f-count">5</span></div>
+      <div class="f-pill" onclick="filterStatus('ok')">✅ Validés <span class="f-count">6</span></div>
+      <div class="filters-bar-sep"></div>
+      <div class="f-pill" onclick="filterMission('accompagnant')">🤝 Accompagnant</div>
+      <div class="f-pill" onclick="filterMission('bricoleur')">🔨 Bricoleur</div>
+      <div class="f-pill" onclick="filterMission('communication')">📣 Comm.</div>
+      <div class="f-pill" onclick="filterMission('comptable')">💰 Comptable</div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-head">
+        <div></div><div>Bénévole</div><div>Statut</div><div>Mission souhaitée</div>
+        <div>Disponibilité</div><div>Région</div><div>Reçu le</div><div>Actions</div>
+      </div>
+      <div id="tableBody"></div>
+      <div class="table-pagination">
+        <span id="paginationInfo">Affichage 1–20 sur 20 candidatures</span>
+        <div class="pag-btns">
+          <div class="pag-btn">←</div>
+          <div class="pag-btn active">1</div>
+          <div class="pag-btn">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE STATS ══ -->
+  <div class="page hidden" id="pageStats">
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-icon">📈</div><div class="kpi-label">Taux de validation</div><div class="kpi-value" style="color:var(--cyan)">30%</div><div class="kpi-sub">6 sur 20 dossiers</div></div>
+      <div class="kpi-card"><div class="kpi-icon">⏱</div><div class="kpi-label">Délai moyen traitement</div><div class="kpi-value">2,8j</div><div class="kpi-sub">Objectif : 3j</div></div>
+      <div class="kpi-card"><div class="kpi-icon">🗺️</div><div class="kpi-label">Région la + active</div><div class="kpi-value" style="font-size:20px">Île-de-France</div><div class="kpi-sub">7 candidatures</div></div>
+      <div class="kpi-card"><div class="kpi-icon">🎯</div><div class="kpi-label">Mission la + choisie</div><div class="kpi-value" style="font-size:18px">Accompagnant</div><div class="kpi-sub">8 sur 20</div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-title">📋 Missions demandées</div>
+        <div class="bar-list">
+          <div class="bar-item"><div class="bar-meta"><span>🤝 Bénévole accompagnant</span><strong>8</strong></div><div class="bar-track"><div class="bar-fill blue" style="width:80%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🔨 Bénévole bricoleur</span><strong>5</strong></div><div class="bar-track"><div class="bar-fill blue" style="width:50%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>📣 Chargé·e de communication</span><strong>3</strong></div><div class="bar-track"><div class="bar-fill cyan" style="width:30%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>💰 Bénévole comptable</span><strong>2</strong></div><div class="bar-track"><div class="bar-fill orange" style="width:20%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🏗️ Suivi de chantier</span><strong>1</strong></div><div class="bar-track"><div class="bar-fill mid" style="width:10%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🎨 Animation & lien social</span><strong>1</strong></div><div class="bar-track"><div class="bar-fill mid" style="width:10%"></div></div></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-title">🗺️ Régions</div>
+        <div class="bar-list">
+          <div class="bar-item"><div class="bar-meta"><span>🗼 Île-de-France</span><strong>7</strong></div><div class="bar-track"><div class="bar-fill blue" style="width:70%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>⛰️ Auvergne-Rhône-Alpes</span><strong>5</strong></div><div class="bar-track"><div class="bar-fill blue" style="width:50%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🌊 PACA</span><strong>3</strong></div><div class="bar-track"><div class="bar-fill cyan" style="width:30%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>☀️ Occitanie</span><strong>2</strong></div><div class="bar-track"><div class="bar-fill orange" style="width:20%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🍷 Nouvelle-Aquitaine</span><strong>2</strong></div><div class="bar-track"><div class="bar-fill orange" style="width:20%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🌿 Grand Est</span><strong>1</strong></div><div class="bar-track"><div class="bar-fill mid" style="width:10%"></div></div></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-title">⏰ Disponibilités</div>
+        <div class="bar-list">
+          <div class="bar-item"><div class="bar-meta"><span>🔁 Hebdomadaire</span><strong>10</strong></div><div class="bar-track"><div class="bar-fill blue" style="width:100%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>📅 2× / mois</span><strong>5</strong></div><div class="bar-track"><div class="bar-fill cyan" style="width:50%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>⚡ Ponctuel</span><strong>4</strong></div><div class="bar-track"><div class="bar-fill orange" style="width:40%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>🏗️ Par projet</span><strong>1</strong></div><div class="bar-track"><div class="bar-fill mid" style="width:10%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="stat-card">
+        <div class="stat-card-title">🎂 Tranches d'âge</div>
+        <div class="bar-list">
+          <div class="bar-item"><div class="bar-meta"><span>18–30 ans</span><strong>5</strong></div><div class="bar-track"><div class="bar-fill cyan" style="width:50%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>31–50 ans</span><strong>7</strong></div><div class="bar-track"><div class="bar-fill blue" style="width:70%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>51–65 ans</span><strong>5</strong></div><div class="bar-track"><div class="bar-fill cyan" style="width:50%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span>65 ans +</span><strong>3</strong></div><div class="bar-track"><div class="bar-fill orange" style="width:30%"></div></div></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-title">🌟 Expérience bénévole</div>
+        <div class="donut-wrap">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="40" fill="none" stroke="var(--cream-2)" stroke-width="14"/>
+            <circle cx="55" cy="55" r="40" fill="none" stroke="var(--blue)" stroke-width="14"
+              stroke-dasharray="163 88" stroke-dashoffset="-25" stroke-linecap="round"/>
+            <circle cx="55" cy="55" r="40" fill="none" stroke="var(--orange-lt)" stroke-width="14"
+              stroke-dasharray="88 163" stroke-dashoffset="-188" stroke-linecap="round"/>
+            <text x="55" y="51" text-anchor="middle" font-family="Lora,serif" font-size="16" font-weight="700" fill="var(--ink)">65%</text>
+            <text x="55" y="65" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="var(--light)">expérimentés</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="donut-leg-item"><div class="donut-leg-dot" style="background:var(--blue)"></div>Déjà bénévole — <strong>13</strong></div>
+            <div class="donut-leg-item"><div class="donut-leg-dot" style="background:var(--cream-3)"></div>Première fois — <strong>7</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE MISSIONS ══ -->
+  <div class="page hidden" id="pageMissions">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+
+      <div class="mission-card-wrap" style="background:var(--white);border:1.5px solid var(--cream-2);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(26,26,26,0.04);position:relative;">
+        <button class="edit-mission-btn" onclick="openMissionModal('Bénévole accompagnant','🤝','Favoriser l\'autonomie et le mieux-être des personnes logées.',3)">✏️</button>
+        <div style="font-size:28px;margin-bottom:10px">🤝</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:4px">Bénévole accompagnant</div>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px">Insertion et lien social des résidents</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="d-tag blue">8 candidats</span>
+          <span class="d-tag sand">3 postes ouverts</span>
+        </div>
+        <button class="topbar-btn" style="width:100%;justify-content:center;font-size:13px;">Voir les profils →</button>
+      </div>
+
+      <div class="mission-card-wrap" style="background:var(--white);border:1.5px solid var(--cream-2);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(26,26,26,0.04);position:relative;">
+        <button class="edit-mission-btn" onclick="openMissionModal('Bénévole bricoleur','🔨','Petits travaux dans les logements des locataires.',4)">✏️</button>
+        <div style="font-size:28px;margin-bottom:10px">🔨</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:4px">Bénévole bricoleur</div>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px">Entretien et travaux dans le parc immobilier</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="d-tag blue">5 candidats</span>
+          <span class="d-tag sand">4 postes ouverts</span>
+        </div>
+        <button class="topbar-btn" style="width:100%;justify-content:center;font-size:13px;">Voir les profils →</button>
+      </div>
+
+      <div class="mission-card-wrap" style="background:var(--white);border:1.5px solid var(--cream-2);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(26,26,26,0.04);position:relative;">
+        <button class="edit-mission-btn" onclick="openMissionModal('Chargé·e de communication','📣','Développer la notoriété de l\'association.',1)">✏️</button>
+        <div style="font-size:28px;margin-bottom:10px">📣</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:4px">Chargé·e de communication</div>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px">Relations presse, réseaux sociaux, événements</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="d-tag blue">3 candidats</span>
+          <span class="d-tag sand">1 poste ouvert</span>
+        </div>
+        <button class="topbar-btn" style="width:100%;justify-content:center;font-size:13px;">Voir les profils →</button>
+      </div>
+
+      <div class="mission-card-wrap" style="background:var(--white);border:1.5px solid var(--cream-2);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(26,26,26,0.04);position:relative;">
+        <button class="edit-mission-btn" onclick="openMissionModal('Bénévole comptable','💰','Appui comptable et financier.',1)">✏️</button>
+        <div style="font-size:28px;margin-bottom:10px">💰</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:4px">Bénévole comptable</div>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px">Pôle administration des finances</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="d-tag blue">2 candidats</span>
+          <span class="d-tag sand">1 poste ouvert</span>
+        </div>
+        <button class="topbar-btn" style="width:100%;justify-content:center;font-size:13px;">Voir les profils →</button>
+      </div>
+
+      <div class="mission-card-wrap" style="background:var(--white);border:1.5px solid var(--cream-2);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(26,26,26,0.04);position:relative;">
+        <button class="edit-mission-btn" onclick="openMissionModal('Bénévole suivi de chantier','🏗️','Maîtrise d\'ouvrage et suivi technique.',0)">✏️</button>
+        <div style="font-size:28px;margin-bottom:10px">🏗️</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:4px">Bénévole suivi de chantier</div>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px">Maîtrise d'ouvrage, rénovation, livraison</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="d-tag blue">1 candidat</span>
+          <span style="background:var(--orange-lt);color:var(--orange-dk);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;">Complet</span>
+        </div>
+        <button style="width:100%;background:var(--cream-1);border:1.5px solid var(--cream-2);border-radius:12px;padding:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer;">Liste d'attente</button>
+      </div>
+
+      <div class="mission-card-wrap" style="background:var(--white);border:1.5px solid var(--cream-2);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(26,26,26,0.04);position:relative;">
+        <button class="edit-mission-btn" onclick="openMissionModal('Bénévole animation & lien social','🎨','Animation de temps collectifs en résidences.',2)">✏️</button>
+        <div style="font-size:28px;margin-bottom:10px">🎨</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:4px">Animation & lien social</div>
+        <div style="font-size:13px;color:var(--light);margin-bottom:12px">Ateliers, sorties, tiers-lieux solidaires</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="d-tag blue">1 candidat</span>
+          <span class="d-tag sand">2 postes ouverts</span>
+        </div>
+        <button class="topbar-btn" style="width:100%;justify-content:center;font-size:13px;">Voir les profils →</button>
+      </div>
+
+      <!-- Créer -->
+      <div onclick="openMissionModal('','🏠','',0,true)"
+        style="background:var(--cream-0);border:2px dashed var(--cream-3);border-radius:18px;padding:20px;
+               display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+               cursor:pointer;min-height:200px;transition:all 0.2s;"
+        onmouseover="this.style.borderColor='var(--blue)';this.style.background='var(--blue-lt)'"
+        onmouseout="this.style.borderColor='var(--cream-3)';this.style.background='var(--cream-0)'">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--blue-lt);border:2px solid var(--blue-mid);
+                    display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--blue)">＋</div>
+        <div style="font-family:'Lora',serif;font-size:15px;font-weight:600;color:var(--blue);text-align:center">Créer une mission</div>
+        <div style="font-size:13px;color:var(--light);text-align:center;max-width:150px">Définir un nouveau type d'engagement</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL MISSION ══════════ -->
+<div id="missionModalOverlay" onclick="closeMissionModal(event)"
+  style="position:fixed;inset:0;background:rgba(18,40,82,0.45);z-index:300;
+         display:flex;align-items:center;justify-content:center;
+         opacity:0;pointer-events:none;transition:opacity 0.25s;">
+  <div id="missionModal"
+    style="background:var(--white);border-radius:22px;width:520px;max-height:90vh;
+           overflow-y:auto;box-shadow:0 24px 80px rgba(26,26,26,0.18);
+           transform:scale(0.97);transition:transform 0.25s cubic-bezier(.4,0,.2,1);">
+    <div style="padding:24px 28px 20px;border-bottom:1.5px solid var(--cream-2);display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-family:'Lora',serif;font-size:20px;font-weight:600;color:var(--blue)" id="missionModalTitle">Éditer la mission</div>
+      <button onclick="closeMissionModalForce()"
+        style="width:32px;height:32px;border-radius:50%;border:1.5px solid var(--cream-2);
+               background:var(--cream-1);font-size:15px;cursor:pointer;color:var(--mid);
+               display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div style="padding:24px 28px;display:flex;flex-direction:column;gap:18px;">
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Icône</div>
+          <div id="missionEmoji"
+            style="width:56px;height:56px;border:2px solid var(--cream-2);border-radius:14px;
+                   font-size:28px;display:flex;align-items:center;justify-content:center;
+                   cursor:pointer;background:var(--cream-0);"
+            onclick="toggleEmojiPicker()">🤝</div>
+          <div id="emojiPicker"
+            style="position:absolute;background:var(--white);border:1.5px solid var(--cream-2);
+                   border-radius:14px;padding:10px;box-shadow:0 8px 32px rgba(26,26,26,0.12);
+                   display:none;flex-wrap:wrap;gap:6px;width:220px;z-index:10;">
+            <span onclick="pickEmoji('🤝')" style="font-size:22px;cursor:pointer;padding:4px;">🤝</span>
+            <span onclick="pickEmoji('🔨')" style="font-size:22px;cursor:pointer;padding:4px;">🔨</span>
+            <span onclick="pickEmoji('📣')" style="font-size:22px;cursor:pointer;padding:4px;">📣</span>
+            <span onclick="pickEmoji('💰')" style="font-size:22px;cursor:pointer;padding:4px;">💰</span>
+            <span onclick="pickEmoji('🏗️')" style="font-size:22px;cursor:pointer;padding:4px;">🏗️</span>
+            <span onclick="pickEmoji('🎨')" style="font-size:22px;cursor:pointer;padding:4px;">🎨</span>
+            <span onclick="pickEmoji('👥')" style="font-size:22px;cursor:pointer;padding:4px;">👥</span>
+            <span onclick="pickEmoji('💻')" style="font-size:22px;cursor:pointer;padding:4px;">💻</span>
+            <span onclick="pickEmoji('🏠')" style="font-size:22px;cursor:pointer;padding:4px;">🏠</span>
+            <span onclick="pickEmoji('📋')" style="font-size:22px;cursor:pointer;padding:4px;">📋</span>
+            <span onclick="pickEmoji('🌿')" style="font-size:22px;cursor:pointer;padding:4px;">🌿</span>
+            <span onclick="pickEmoji('⚖️')" style="font-size:22px;cursor:pointer;padding:4px;">⚖️</span>
+          </div>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Nom de la mission *</div>
+          <input id="missionTitreInput" type="text" placeholder="Ex : Bénévole accompagnant"
+            style="width:100%;background:var(--cream-0);border:1.5px solid var(--cream-2);border-radius:12px;
+                   padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;
+                   color:var(--ink);outline:none;"
+            onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--cream-2)'">
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Description courte *</div>
+        <input id="missionDescInput" type="text" placeholder="Ex : Favoriser l'autonomie des personnes logées"
+          style="width:100%;background:var(--cream-0);border:1.5px solid var(--cream-2);border-radius:12px;
+                 padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;"
+          onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--cream-2)'">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Postes ouverts</div>
+          <input id="missionPostesInput" type="number" min="0" max="99" placeholder="0"
+            style="width:100%;background:var(--cream-0);border:1.5px solid var(--cream-2);border-radius:12px;
+                   padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;
+                   color:var(--ink);outline:none;"
+            onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--cream-2)'">
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Fréquence</div>
+          <select id="missionFreqInput"
+            style="width:100%;background:var(--cream-0);border:1.5px solid var(--cream-2);border-radius:12px;
+                   padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:14px;
+                   color:var(--ink);outline:none;appearance:none;cursor:pointer;">
+            <option>Hebdomadaire</option><option>2× / mois</option><option>Ponctuelle</option><option>Par projet</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Mode d'intervention</div>
+        <div style="display:flex;gap:8px;">
+          <div id="modePresentiel" onclick="selectMode('presentiel')"
+            style="flex:1;padding:10px;border-radius:12px;border:2px solid var(--cream-2);text-align:center;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer;background:var(--cream-0);">🏢 Présentiel</div>
+          <div id="modeDistanciel" onclick="selectMode('distanciel')"
+            style="flex:1;padding:10px;border-radius:12px;border:2px solid var(--cream-2);text-align:center;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer;background:var(--cream-0);">💻 Distance</div>
+          <div id="modeLes2" onclick="selectMode('les2')"
+            style="flex:1;padding:10px;border-radius:12px;border:2px solid var(--cream-2);text-align:center;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer;background:var(--cream-0);">🔀 Les deux</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">Description détaillée <span style="font-weight:400;color:var(--pale)">(optionnel)</span></div>
+        <textarea id="missionDetailInput" rows="3" placeholder="Public visé, conditions d'intervention, profil recherché…"
+          style="width:100%;background:var(--cream-0);border:1.5px solid var(--cream-2);border-radius:12px;
+                 padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:14px;
+                 color:var(--ink);outline:none;resize:none;line-height:1.5;"
+          onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--cream-2)'"></textarea>
+      </div>
+    </div>
+    <div style="padding:16px 28px 24px;border-top:1.5px solid var(--cream-2);display:flex;gap:10px;">
+      <button onclick="closeMissionModalForce()"
+        style="background:var(--cream-1);border:1.5px solid var(--cream-2);border-radius:14px;
+               padding:13px 20px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--mid);cursor:pointer;">Annuler</button>
+      <button onclick="saveMission()" id="missionSaveBtn"
+        style="flex:1;background:var(--orange);border:none;border-radius:14px;
+               padding:13px 20px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+               color:#fff;cursor:pointer;box-shadow:0 4px 18px rgba(232,101,42,0.32);">✅ Enregistrer la mission</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FICHE DÉTAIL ══════════ -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail(event)">
+  <div class="detail-panel">
+    <div class="detail-hero">
+      <button class="detail-close" onclick="closeDetailForce()">✕</button>
+      <div class="detail-avatar-lg" id="detailAvatarLg">?</div>
+      <div class="detail-name" id="detailName">—</div>
+      <div class="detail-meta" id="detailMeta">—</div>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="d-footer">
+      <button class="d-btn-ghost" onclick="closeDetailForce()">✕ Refuser</button>
+      <button class="d-btn-cta" onclick="validerCandidat()">✅ Valider le profil</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════ DATA ══════════
+const CANDIDATS = [
+  { id:1,  prenom:'Sophie',    nom:'Marchand',  age:'31-50', exp:'oui', motiv:'accompagner', mission:'Bénévole accompagnant',          freq:'Hebdomadaire', mode:'Présentiel', zone:'Île-de-France',        jours:['Mar','Jeu'],       comp:['Accompagnement','Écoute'],    mot:"J'ai envie de m'investir auprès de personnes en difficulté. Le logement est un droit fondamental.",        statut:'new',    date:'10/06/2026', avatar:'SM', color:'#1B3A6B' },
+  { id:2,  prenom:'Thomas',    nom:'Durand',    age:'18-30', exp:'non', motiv:'logement',    mission:'Bénévole bricoleur',             freq:'2× / mois',    mode:'Présentiel', zone:'Auvergne-Rhône-Alpes', jours:['Sam'],             comp:['Bricolage'],                  mot:"Je suis plombier de métier et souhaite mettre mes compétences au service d'une association.",             statut:'review', date:'09/06/2026', avatar:'TD', color:'#E8652A' },
+  { id:3,  prenom:'Isabelle',  nom:'Laurent',   age:'51-65', exp:'oui', motiv:'competence',  mission:'Bénévole comptable',             freq:'Hebdomadaire', mode:'Les deux',   zone:'Île-de-France',        jours:['Lun','Mer'],       comp:['Finance'],                    mot:"30 ans en cabinet comptable. Je veux aider une association qui me tient à cœur.",                         statut:'ok',     date:'08/06/2026', avatar:'IL', color:'#00AEEF' },
+  { id:4,  prenom:'Karim',     nom:'Benali',    age:'31-50', exp:'oui', motiv:'lien',        mission:'Animation & lien social',        freq:'Hebdomadaire', mode:'Présentiel', zone:'Île-de-France',        jours:['Mer','Sam'],       comp:['Animation','Accompagnement'], mot:"Animateur de quartier, je veux contribuer à briser l'isolement des résidents.",                           statut:'ok',     date:'07/06/2026', avatar:'KB', color:'#1B3A6B' },
+  { id:5,  prenom:'Élise',     nom:'Moreau',    age:'18-30', exp:'non', motiv:'temps',       mission:'Bénévole accompagnant',          freq:'Ponctuel',     mode:'Présentiel', zone:'PACA',                 jours:['Sam','Dim'],       comp:['Accompagnement'],             mot:"Étudiante en travail social, très motivée pour ma première expérience bénévole.",                         statut:'new',    date:'10/06/2026', avatar:'EM', color:'#E8652A' },
+  { id:6,  prenom:'Jean-Paul', nom:'Petit',     age:'65+',   exp:'oui', motiv:'competence',  mission:'Bénévole bricoleur',             freq:'Hebdomadaire', mode:'Présentiel', zone:'Auvergne-Rhône-Alpes', jours:['Lun','Mar','Jeu'], comp:['Bricolage'],                  mot:"Retraité du bâtiment, j'ai encore beaucoup à donner. Heureux de mettre mes compétences à profit.",       statut:'ok',     date:'06/06/2026', avatar:'JP', color:'#00AEEF' },
+  { id:7,  prenom:'Camille',   nom:'Rousseau',  age:'31-50', exp:'oui', motiv:'accompagner', mission:'Bénévole accompagnant',          freq:'Hebdomadaire', mode:'Les deux',   zone:'Île-de-France',        jours:['Jeu','Ven'],       comp:['Accompagnement','Juridique'],  mot:"Assistante sociale, je veux m'engager en dehors de mon travail pour une cause proche de mes valeurs.",    statut:'review', date:'09/06/2026', avatar:'CR', color:'#1B3A6B' },
+  { id:8,  prenom:'Antoine',   nom:'Leroy',     age:'18-30', exp:'non', motiv:'competence',  mission:'Chargé·e de communication',      freq:'2× / mois',    mode:'Distance',   zone:'Occitanie',            jours:['Mar','Ven'],       comp:['Communication','Numérique'],  mot:"Community manager, je cherche un engagement qui a du sens. H&H correspond parfaitement.",                statut:'new',    date:'10/06/2026', avatar:'AL', color:'#E8652A' },
+  { id:9,  prenom:'Nathalie',  nom:'Simon',     age:'51-65', exp:'oui', motiv:'logement',    mission:'Bénévole accompagnant',          freq:'Hebdomadaire', mode:'Présentiel', zone:'Île-de-France',        jours:['Mar','Jeu'],       comp:['Accompagnement','Santé'],     mot:"Infirmière en reconversion, l'accompagnement humain est ma vocation.",                                    statut:'ok',     date:'05/06/2026', avatar:'NS', color:'#1B3A6B' },
+  { id:10, prenom:'Marc',      nom:'Lefebvre',  age:'31-50', exp:'oui', motiv:'lien',        mission:'Bénévole bricoleur',             freq:'Hebdomadaire', mode:'Présentiel', zone:'PACA',                 jours:['Sam'],             comp:['Bricolage','Animation'],      mot:"Électricien passionné, j'aime aussi le contact humain. Une belle combinaison pour H&H !",                statut:'review', date:'08/06/2026', avatar:'ML', color:'#E8652A' },
+  { id:11, prenom:'Lucie',     nom:'Garnier',   age:'18-30', exp:'non', motiv:'logement',    mission:'Chargé·e de communication',      freq:'2× / mois',    mode:'Les deux',   zone:'Grand Est',            jours:['Mer','Ven'],       comp:['Communication'],              mot:"Étudiante en journalisme, passionnée par les questions de logement et d'insertion.",                      statut:'new',    date:'10/06/2026', avatar:'LG', color:'#00AEEF' },
+  { id:12, prenom:'Philippe',  nom:'Robert',    age:'51-65', exp:'oui', motiv:'competence',  mission:'Bénévole suivi de chantier',     freq:'Par projet',   mode:'Présentiel', zone:'Auvergne-Rhône-Alpes', jours:['Lun','Ven'],       comp:['Immobilier'],                 mot:"Ingénieur en maîtrise d'ouvrage à la retraite. Je veux contribuer à des projets immobiliers solidaires.", statut:'ok',     date:'04/06/2026', avatar:'PR', color:'#1B3A6B' },
+  { id:13, prenom:'Fatima',    nom:'Benali',    age:'31-50', exp:'non', motiv:'temps',       mission:'Bénévole accompagnant',          freq:'Hebdomadaire', mode:'Présentiel', zone:'Île-de-France',        jours:['Mer','Jeu'],       comp:['Accompagnement'],             mot:"Maman de 3 enfants, je connais les difficultés du logement. Je veux aider d'autres familles.",           statut:'new',    date:'10/06/2026', avatar:'FB', color:'#E8652A' },
+  { id:14, prenom:'David',     nom:'Leroux',    age:'18-30', exp:'non', motiv:'lien',        mission:'Animation & lien social',        freq:'Ponctuel',     mode:'Présentiel', zone:'Nouvelle-Aquitaine',   jours:['Sam','Dim'],       comp:['Animation'],                  mot:"Éducateur spécialisé, l'animation collective et le lien social sont au cœur de mon engagement.",          statut:'new',    date:'09/06/2026', avatar:'DL', color:'#00AEEF' },
+  { id:15, prenom:'Claire',    nom:'Fontaine',  age:'51-65', exp:'oui', motiv:'competence',  mission:'Bénévole comptable',             freq:'Hebdomadaire', mode:'Distance',   zone:'Nouvelle-Aquitaine',   jours:['Lun','Mar','Mer'], comp:['Finance','RH'],               mot:"Directrice financière en retraite anticipée, je cherche à m'investir dans une cause utile.",               statut:'ok',     date:'03/06/2026', avatar:'CF', color:'#1B3A6B' },
+  { id:16, prenom:'Romain',    nom:'Girard',    age:'18-30', exp:'non', motiv:'logement',    mission:'Bénévole accompagnant',          freq:'2× / mois',    mode:'Présentiel', zone:'PACA',                 jours:['Jeu','Sam'],       comp:['Accompagnement','Numérique'], mot:"Étudiant en droit du logement, je veux m'engager concrètement au-delà de mes études.",                   statut:'new',    date:'10/06/2026', avatar:'RG', color:'#E8652A' },
+  { id:17, prenom:'Sandrine',  nom:'Perrin',    age:'31-50', exp:'oui', motiv:'accompagner', mission:'Bénévole bricoleur',             freq:'Hebdomadaire', mode:'Présentiel', zone:'Occitanie',            jours:['Mer','Ven'],       comp:['Bricolage','Animation'],      mot:"Artisane multi-compétences, je veux mettre les mains dans le cambouis pour une bonne cause !",            statut:'review', date:'07/06/2026', avatar:'SP', color:'#00AEEF' },
+  { id:18, prenom:'Michel',    nom:'Blanc',     age:'65+',   exp:'oui', motiv:'competence',  mission:'Chargé·e de communication',      freq:'Ponctuel',     mode:'Les deux',   zone:'Île-de-France',        jours:['Ven'],             comp:['Communication'],              mot:"Journaliste retraité, je veux soutenir la communication d'une association que j'admire depuis longtemps.", statut:'review', date:'08/06/2026', avatar:'MB', color:'#1B3A6B' },
+  { id:19, prenom:'Agathe',    nom:'Mercier',   age:'18-30', exp:'non', motiv:'temps',       mission:'Bénévole accompagnant',          freq:'Hebdomadaire', mode:'Présentiel', zone:'Auvergne-Rhône-Alpes', jours:['Mar','Sam'],       comp:['Accompagnement','Santé'],     mot:"Étudiante en psychologie, j'ai à cœur d'aider les personnes en situation de fragilité.",                 statut:'new',    date:'10/06/2026', avatar:'AM', color:'#E8652A' },
+  { id:20, prenom:'Nicolas',   nom:'Colin',     age:'31-50', exp:'oui', motiv:'lien',        mission:'Bénévole bricoleur',             freq:'2× / mois',    mode:'Présentiel', zone:'Grand Est',            jours:['Sam','Dim'],       comp:['Bricolage'],                  mot:"Chef de chantier, heureux de consacrer mes week-ends à l'entretien de logements solidaires.",             statut:'review', date:'09/06/2026', avatar:'NC', color:'#00AEEF' },
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+let currentDetailId = null;
+
+const STATUT_LABELS = { new:'À traiter', review:'En cours', ok:'Validé', wait:'En attente' };
+const STATUT_CLASS  = { new:'new', review:'review', ok:'ok', wait:'wait' };
+
+// ══════════ TABLE ══════════
+function renderTable() {
+  let data = CANDIDATS.filter(c => {
+    if (currentFilter !== 'all' && c.statut !== currentFilter) return false;
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      if (!(c.prenom+' '+c.nom).toLowerCase().includes(q) &&
+          !c.mission.toLowerCase().includes(q) &&
+          !c.zone.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('tableBody').innerHTML = data.map(c => `
+    <div class="table-row" onclick="openDetail(${c.id})">
+      <div class="row-check" onclick="event.stopPropagation();this.closest('.table-row').classList.toggle('selected');this.textContent=this.closest('.table-row').classList.contains('selected')?'✓':'';"></div>
+      <div class="row-identity">
+        <div class="row-avatar" style="background:${c.color}">${c.avatar}</div>
+        <div><div class="row-name">${c.prenom} ${c.nom}</div><div class="row-age">${c.age} · ${c.exp==='oui'?'Expérimenté·e':'1ère fois'}</div></div>
+      </div>
+      <div><span class="row-statut ${STATUT_CLASS[c.statut]}">${STATUT_LABELS[c.statut]}</span></div>
+      <div><span class="mission-tag blue">${c.mission}</span></div>
+      <div class="row-dispo"><strong>${c.freq}</strong><br>${c.mode}</div>
+      <div class="row-zone">📍 ${c.zone}</div>
+      <div class="row-date">${c.date}</div>
+      <div class="row-actions" onclick="event.stopPropagation()">
+        <div class="act-btn" title="Valider" onclick="valider(${c.id})">✅</div>
+        <div class="act-btn red" title="Refuser" onclick="refuser(${c.id})">✕</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('paginationInfo').textContent =
+    `Affichage 1–${data.length} sur ${data.length} candidature${data.length>1?'s':''}`;
+}
+
+// ══════════ DÉTAIL ══════════
+function openDetail(id) {
+  const c = CANDIDATS.find(x=>x.id===id);
+  if (!c) return;
+  currentDetailId = id;
+
+  document.getElementById('detailAvatarLg').textContent = c.avatar;
+  document.getElementById('detailAvatarLg').style.background = c.color;
+  document.getElementById('detailName').textContent = c.prenom + ' ' + c.nom;
+  document.getElementById('detailMeta').textContent = `${c.age} · ${c.zone} · ${c.exp==='oui'?'Bénévole expérimenté·e':'Première expérience'}`;
+
+  const motivLabels = {
+    logement:'🏠 Agir contre le mal-logement', accompagner:'🤝 Accompagner vers l\'autonomie',
+    competence:'🔧 Mettre mes compétences à profit', lien:'💛 Recréer du lien social', temps:'🕐 Donner de mon temps'
+  };
+
+  document.getElementById('detailBody').innerHTML = `
+    <div>
+      <div class="d-section-label">Statut actuel</div>
+      <span class="row-statut ${STATUT_CLASS[c.statut]}" style="font-size:14px;padding:6px 14px">${STATUT_LABELS[c.statut]}</span>
+    </div>
+    <div>
+      <div class="d-section-label">Coordonnées</div>
+      <div class="d-grid2">
+        <div class="d-info-card"><div class="d-info-label">Prénom & Nom</div><div class="d-info-value">${c.prenom} ${c.nom}</div></div>
+        <div class="d-info-card"><div class="d-info-label">Tranche d'âge</div><div class="d-info-value">${c.age}</div></div>
+        <div class="d-info-card"><div class="d-info-label">Région</div><div class="d-info-value">📍 ${c.zone}</div></div>
+        <div class="d-info-card"><div class="d-info-label">Expérience</div><div class="d-info-value">${c.exp==='oui'?'✅ Bénévole expérimenté·e':'🌱 Première fois'}</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="d-section-label">Motivation</div>
+      <span class="d-tag blue" style="font-size:13px;padding:6px 14px">${motivLabels[c.motiv]||c.motiv}</span>
+    </div>
+    <div>
+      <div class="d-section-label">Disponibilités</div>
+      <div class="d-grid2">
+        <div class="d-info-card"><div class="d-info-label">Fréquence</div><div class="d-info-value">${c.freq}</div></div>
+        <div class="d-info-card"><div class="d-info-label">Mode</div><div class="d-info-value">${c.mode}</div></div>
+      </div>
+      <div class="d-tags" style="margin-top:8px">${c.jours.map(j=>`<span class="d-tag cream">${j}</span>`).join('')}</div>
+    </div>
+    <div>
+      <div class="d-section-label">Mission souhaitée</div>
+      <span class="d-tag blue" style="font-size:13px;padding:6px 14px">${c.mission}</span>
+    </div>
+    <div>
+      <div class="d-section-label">Compétences</div>
+      <div class="d-tags">${c.comp.map(k=>`<span class="d-tag orange">${k}</span>`).join('')}</div>
+    </div>
+    <div>
+      <div class="d-section-label">Message</div>
+      <div class="d-mot-text">"${c.mot}"</div>
+    </div>
+    <div>
+      <div class="d-section-label">Reçu le</div>
+      <div style="font-size:14px;color:var(--mid)">${c.date}</div>
+    </div>`;
+
+  document.getElementById('detailOverlay').classList.add('visible');
+}
+
+function closeDetail(e) { if (e.target===document.getElementById('detailOverlay')) closeDetailForce(); }
+function closeDetailForce() { document.getElementById('detailOverlay').classList.remove('visible'); }
+function validerCandidat() { if(!currentDetailId) return; const c=CANDIDATS.find(x=>x.id===currentDetailId); if(c) c.statut='ok'; closeDetailForce(); renderTable(); }
+function valider(id) { const c=CANDIDATS.find(x=>x.id===id); if(c) c.statut='ok'; renderTable(); }
+function refuser(id)  { const c=CANDIDATS.find(x=>x.id===id); if(c) c.statut='wait'; renderTable(); }
+
+// ══════════ FILTRES ══════════
+function filterStatus(s) {
+  currentFilter = s;
+  document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
+  const idx = ['all','new','review','ok'].indexOf(s);
+  const pills = document.querySelectorAll('.f-pill');
+  if (idx>=0 && pills[idx]) pills[idx].classList.add('active');
+  renderTable();
+}
+function filterMission(m) { currentSearch = m; renderTable(); }
+function filterSearch(v)   { currentSearch = v; renderTable(); }
+
+function exportCsv() {
+  const rows = [['Prénom','Nom','Âge','Statut','Mission','Fréquence','Mode','Région','Reçu le']];
+  CANDIDATS.forEach(c => rows.push([c.prenom,c.nom,c.age,c.statut,c.mission,c.freq,c.mode,c.zone,c.date]));
+  const csv = rows.map(r=>r.join(';')).join('\n');
+  const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='benevoles_hh.csv'; a.click();
+}
+
+// ══════════ NAVIGATION ══════════
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const pages  = { candidatures:'pageCandidatures', stats:'pageStats', missions:'pageMissions' };
+  const titles = { candidatures:'Candidatures bénévoles', stats:'Statistiques & analyse', missions:'Catalogue des missions' };
+  document.getElementById(pages[name]).classList.remove('hidden');
+  document.getElementById('topbarTitle').textContent = titles[name];
+  if (el) el.classList.add('active');
+}
+
+// ══════════ MODAL MISSION ══════════
+let selectedMode = 'presentiel';
+function openMissionModal(titre, emoji, desc, postes, isNew=false) {
+  document.getElementById('missionModalTitle').textContent = isNew ? '✨ Créer une nouvelle mission' : '✏️ Éditer la mission';
+  document.getElementById('missionTitreInput').value = titre;
+  document.getElementById('missionDescInput').value = desc;
+  document.getElementById('missionPostesInput').value = postes;
+  document.getElementById('missionEmoji').textContent = emoji || '🏠';
+  document.getElementById('missionDetailInput').value = '';
+  selectMode('presentiel');
+  const overlay = document.getElementById('missionModalOverlay');
+  const modal = document.getElementById('missionModal');
+  overlay.style.opacity = '1'; overlay.style.pointerEvents = 'all';
+  modal.style.transform = 'scale(1)';
+}
+function closeMissionModal(e) { if(e.target===document.getElementById('missionModalOverlay')) closeMissionModalForce(); }
+function closeMissionModalForce() {
+  const overlay = document.getElementById('missionModalOverlay');
+  const modal = document.getElementById('missionModal');
+  overlay.style.opacity='0'; overlay.style.pointerEvents='none'; modal.style.transform='scale(0.97)';
+}
+function selectMode(mode) {
+  selectedMode = mode;
+  ['presentiel','distanciel','les2'].forEach(m => {
+    const el = document.getElementById('mode'+m.charAt(0).toUpperCase()+m.slice(1));
+    if (!el) return;
+    if (m===mode) { el.style.borderColor='var(--blue)'; el.style.background='var(--blue-lt)'; el.style.color='var(--blue)'; }
+    else { el.style.borderColor='var(--cream-2)'; el.style.background='var(--cream-0)'; el.style.color='var(--mid)'; }
+  });
+}
+let emojiPickerOpen = false;
+function toggleEmojiPicker() {
+  const picker = document.getElementById('emojiPicker');
+  emojiPickerOpen = !emojiPickerOpen;
+  picker.style.display = emojiPickerOpen ? 'flex' : 'none';
+}
+function pickEmoji(e) { document.getElementById('missionEmoji').textContent=e; document.getElementById('emojiPicker').style.display='none'; emojiPickerOpen=false; }
+function saveMission() {
+  const titre = document.getElementById('missionTitreInput').value.trim();
+  if (!titre) { document.getElementById('missionTitreInput').style.borderColor='var(--orange)'; return; }
+  const btn = document.getElementById('missionSaveBtn');
+  btn.textContent='✅ Mission enregistrée !'; btn.style.background='var(--blue)';
+  setTimeout(() => closeMissionModalForce(), 1200);
+  setTimeout(() => { btn.textContent='✅ Enregistrer la mission'; btn.style.background='var(--orange)'; }, 1500);
+}
+
+// INIT
+renderTable();
+document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+document.getElementById('pageCandidatures').classList.remove('hidden');
+</script>
+</body>
+</html>

@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devenir bénévole — Habitat & Humanisme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:     #1B3A6B;
+  --blue-dk:  #122852;
+  --blue-lt:  #E8EFF8;
+  --blue-mid: #7D9DC5;
+  --orange:   #E8652A;
+  --orange-dk:#C04E18;
+  --orange-lt:#FDF0EA;
+  --sand:     #F5C27A;
+  --sand-lt:  #FEF6E9;
+  --ink:      #1A1A1A;
+  --mid:      #5A5A5A;
+  --light:    #9A9A9A;
+  --pale:     #C8C8C8;
+  --cream-0:  #FDFCFA;
+  --cream-1:  #F6F4EF;
+  --cream-2:  #EAE7E0;
+  --cream-3:  #D8D4CB;
+  --white:    #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream-1);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ══════════════════════
+   LAYOUT
+══════════════════════ */
+.tunnel-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+}
+
+/* ══════════════════════
+   SIDEBAR
+══════════════════════ */
+.sidebar {
+  background: var(--blue);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px 20px;
+}
+
+.sidebar-logo {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 32px;
+}
+.sidebar-logo svg { width: 40px; height: 40px; flex-shrink: 0; }
+.sidebar-org { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 1.4px; text-transform: uppercase; display: block; }
+.sidebar-name { font-family: 'Lora', serif; font-size: 14px; font-weight: 600; color: var(--white); display: block; line-height: 1.3; }
+
+/* Progress bar */
+.sidebar-progress-wrap { margin-bottom: 32px; }
+.sidebar-progress-label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.45);
+  text-transform: uppercase; letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+.sidebar-progress-label span { color: var(--orange); font-size: 13px; font-weight: 700; }
+.sidebar-progress-track {
+  height: 5px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden;
+}
+.sidebar-progress-fill {
+  height: 5px; background: var(--orange); border-radius: 3px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* Steps list */
+.steps-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
+.step-nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px; border-radius: 12px;
+  transition: all 0.2s; cursor: default;
+  opacity: 0.35;
+}
+.step-nav-item.done { opacity: 0.75; }
+.step-nav-item.active { opacity: 1; background: rgba(255,255,255,0.1); }
+.step-nav-item.done .snav-dot { background: var(--orange); border-color: var(--orange); }
+.step-nav-item.done .snav-dot::after { content: '✓'; font-size: 10px; color: #fff; }
+.step-nav-item.active .snav-dot { border-color: var(--orange); background: transparent; }
+.step-nav-item.active .snav-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); display: block; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+.snav-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4);
+  flex-shrink: 0; position: relative;
+  transition: all 0.3s;
+}
+
+.snav-body {}
+.snav-title { font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.3; }
+.step-nav-item:not(.active):not(.done) .snav-title { color: rgba(255,255,255,0.45); }
+.snav-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 1px; }
+.step-nav-item.active .snav-sub { color: rgba(255,255,255,0.6); }
+
+/* Sidebar footer */
+.sidebar-footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.7;
+}
+.sidebar-footer a { color: var(--orange); text-decoration: none; }
+.sidebar-footer strong { color: rgba(255,255,255,0.7); display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+/* ══════════════════════
+   MAIN CONTENT
+══════════════════════ */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── SCREEN ── */
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 80px;
+  max-width: 760px;
+  width: 100%;
+  animation: screenIn 0.4s cubic-bezier(.4,0,.2,1) both;
+}
+.screen.active { display: flex; }
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Question header */
+.q-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--orange);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.q-tag::before {
+  content: ''; width: 18px; height: 2px;
+  background: var(--orange); border-radius: 2px;
+}
+
+.q-title {
+  font-family: 'Lora', serif;
+  font-size: 32px; font-weight: 600;
+  color: var(--blue); line-height: 1.3;
+  margin-bottom: 10px;
+}
+.q-title em { font-style: italic; color: var(--orange); }
+
+.q-sub {
+  font-size: 16px; color: var(--mid); line-height: 1.6;
+  margin-bottom: 40px; max-width: 520px;
+}
+
+/* Réponse précédente */
+.q-prev-answer {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-lt); border: 1.5px solid var(--blue-mid);
+  border-radius: 50px; padding: 6px 16px;
+  font-size: 14px; font-weight: 600; color: var(--blue);
+  margin-bottom: 32px; animation: popIn 0.3s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── CHOICES ── */
+.choices {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 36px;
+}
+.choice {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 14px; padding: 14px 20px;
+  font-size: 15px; font-weight: 500; color: var(--ink);
+  cursor: pointer; transition: all 0.18s; user-select: none;
+}
+.choice:hover { border-color: var(--orange); background: var(--orange-lt); color: var(--orange-dk); }
+.choice.selected { border-color: var(--orange); background: var(--orange-lt); color: var(--orange-dk); font-weight: 700; }
+.choice-ico { font-size: 20px; }
+.choice-label { flex: 1; }
+.choice-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--cream-3); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.15s; flex-shrink: 0;
+}
+.choice.selected .choice-check { background: var(--orange); border-color: var(--orange); color: #fff; }
+.choice.selected .choice-check::after { content: '✓'; }
+
+/* Large card choices */
+.choices-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-bottom: 36px;
+}
+.choice-card {
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 16px; padding: 18px 20px;
+  cursor: pointer; transition: all 0.2s; user-select: none;
+}
+.choice-card:hover { border-color: var(--orange); background: var(--orange-lt); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,101,42,0.12); }
+.choice-card.selected { border-color: var(--orange); background: var(--orange-lt); }
+.choice-card-ico { font-size: 26px; margin-bottom: 10px; display: block; }
+.choice-card-title { font-family: 'Lora', serif; font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.choice-card.selected .choice-card-title { color: var(--orange-dk); }
+.choice-card-desc { font-size: 12px; color: var(--light); line-height: 1.5; }
+
+/* Input text */
+.q-input-wrap { margin-bottom: 36px; position: relative; }
+.q-input {
+  width: 100%; max-width: 480px;
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 14px; padding: 18px 22px;
+  font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 600;
+  color: var(--ink); outline: none; transition: border-color 0.2s;
+}
+.q-input::placeholder { color: var(--pale); font-weight: 400; }
+.q-input:focus { border-color: var(--blue); }
+.q-input-sub { font-size: 13px; color: var(--light); margin-top: 8px; margin-left: 4px; }
+
+/* Textarea */
+.q-textarea {
+  width: 100%; max-width: 560px;
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 14px; padding: 18px 22px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400;
+  color: var(--ink); outline: none; resize: none; line-height: 1.6;
+  transition: border-color 0.2s;
+}
+.q-textarea:focus { border-color: var(--blue); }
+
+/* Day pills */
+.day-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+.day-pill {
+  width: 54px; height: 54px; border-radius: 12px;
+  background: var(--white); border: 2px solid var(--cream-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--mid);
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.day-pill:hover { border-color: var(--blue); color: var(--blue); }
+.day-pill.selected { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* Upload zone */
+.upload-zone {
+  width: 100%; max-width: 480px;
+  border: 2px dashed var(--cream-3); border-radius: 14px;
+  padding: 28px; text-align: center;
+  cursor: pointer; transition: all 0.2s; margin-bottom: 16px;
+}
+.upload-zone:hover { border-color: var(--blue); background: var(--blue-lt); }
+.upload-zone.has-file { border-color: var(--blue); background: var(--blue-lt); border-style: solid; }
+.upload-ico { font-size: 30px; margin-bottom: 8px; display: block; }
+.upload-label { font-size: 14px; font-weight: 600; color: var(--mid); }
+.upload-sub { font-size: 12px; color: var(--light); margin-top: 4px; }
+.upload-filename { font-size: 14px; font-weight: 700; color: var(--blue); margin-top: 6px; }
+#cvInput { display: none; }
+
+/* 2-col inputs */
+.input-row { display: flex; gap: 12px; margin-bottom: 16px; max-width: 560px; }
+.input-col { flex: 1; }
+.input-label { font-size: 11px; font-weight: 700; color: var(--light); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; display: block; }
+.q-input-sm {
+  width: 100%; background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 12px; padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+  color: var(--ink); outline: none; transition: border-color 0.2s;
+}
+.q-input-sm:focus { border-color: var(--blue); }
+.q-input-sm::placeholder { color: var(--pale); font-weight: 400; }
+
+/* ── NAVIGATION ── */
+.q-nav { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.btn-next {
+  background: var(--orange); color: #fff; border: none;
+  border-radius: 50px; padding: 15px 36px;
+  font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 4px 20px rgba(232,101,42,0.36);
+  transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+}
+.btn-next:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,101,42,0.4); }
+.btn-next:disabled { background: var(--pale); box-shadow: none; cursor: not-allowed; transform: none; }
+.btn-back {
+  background: none; border: 2px solid var(--cream-2); border-radius: 50px;
+  padding: 13px 24px; font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600; color: var(--mid);
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-back:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ══════════════════════
+   ÉCRANS SPÉCIAUX
+══════════════════════ */
+
+/* Missions catalogue */
+.missions-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 36px;
+}
+.mission-card {
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 16px; padding: 16px 14px;
+  cursor: pointer; transition: all 0.2s; user-select: none;
+  position: relative;
+}
+.mission-card:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,101,42,0.12); }
+.mission-card.selected { border-color: var(--orange); background: var(--orange-lt); }
+.mission-card.selected::after {
+  content: '✓'; position: absolute; top: 10px; right: 10px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--orange); color: #fff;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.mc-ico { font-size: 26px; margin-bottom: 8px; display: block; }
+.mc-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.mission-card.selected .mc-title { color: var(--orange-dk); }
+.mc-desc { font-size: 11px; color: var(--light); line-height: 1.4; }
+
+/* ── MATCHING SCREEN ── */
+.screen-matching {
+  align-items: center; text-align: center;
+  justify-content: center; min-height: 100vh;
+}
+
+.matching-scene {
+  position: relative; width: 320px; height: 260px;
+  margin: 0 auto 40px;
+}
+
+.matching-brain {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-lt), var(--white));
+  border: 3px solid var(--blue-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; z-index: 10;
+  box-shadow: 0 0 0 8px rgba(27,58,107,0.07), 0 0 0 20px rgba(27,58,107,0.03);
+  animation: brainPulse 2.2s ease-in-out infinite;
+}
+@keyframes brainPulse {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(27,58,107,0.08), 0 0 0 20px rgba(27,58,107,0.04); }
+  50% { box-shadow: 0 0 0 16px rgba(27,58,107,0.10), 0 0 0 36px rgba(27,58,107,0.04); }
+}
+
+.matching-bubble {
+  position: absolute;
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 50px; padding: 7px 13px;
+  font-size: 11px; font-weight: 700; color: var(--mid);
+  white-space: nowrap;
+  opacity: 0; transition: all 0.5s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 4px 14px rgba(26,26,26,0.07);
+}
+.matching-bubble.visible {
+  opacity: 1; border-color: var(--blue-mid); color: var(--blue);
+  background: var(--blue-lt);
+}
+.matching-bubble.fading { opacity: 0.3; }
+.mb-1 { top: 10px;  left: 10px;  }
+.mb-2 { top: 10px;  right: 10px; }
+.mb-3 { top: 50%;   left: -20px; transform: translateY(-50%); }
+.mb-4 { top: 50%;   right: -20px; transform: translateY(-50%); }
+.mb-5 { bottom: 10px; left: 10px; }
+.mb-6 { bottom: 10px; right: 10px; }
+
+.matching-progress-track {
+  width: 280px; height: 5px; background: var(--cream-2);
+  border-radius: 3px; overflow: hidden; margin: 0 auto 28px;
+}
+.matching-progress-bar {
+  height: 5px; background: var(--orange); border-radius: 3px;
+  width: 0; transition: width 0.6s cubic-bezier(.4,0,.2,1);
+}
+.matching-title {
+  font-family: 'Lora', serif; font-size: 24px; font-weight: 600;
+  color: var(--blue); margin-bottom: 10px;
+}
+.matching-sub { font-size: 15px; color: var(--mid); }
+.matching-dots { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.md {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--orange);
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+.md:nth-child(2) { animation-delay: 0.2s; }
+.md:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ── RASSURANCE ── */
+.reassurance-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--white); border: 1.5px solid var(--cream-2);
+  border-radius: 13px; padding: 16px 18px;
+}
+.reassurance-check {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--blue); color: #fff;
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.reassurance-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.reassurance-desc { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+/* ── RESULT MISSIONS CARDS ── */
+.rm-card {
+  display: flex; align-items: stretch;
+  background: var(--white); border: 2px solid var(--cream-2);
+  border-radius: 18px; overflow: hidden;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 2px 10px rgba(26,26,26,0.04);
+}
+.rm-card:hover { border-color: var(--orange); box-shadow: 0 6px 22px rgba(232,101,42,0.13); transform: translateY(-2px); }
+.rm-card-top { border-color: var(--blue-mid); box-shadow: 0 4px 18px rgba(27,58,107,0.14); }
+.rm-card.rm-selected { border-color: var(--orange); background: var(--orange-lt); box-shadow: 0 6px 26px rgba(232,101,42,0.18); }
+.rm-card.rm-selected .rm-check { opacity: 1; transform: scale(1); }
+
+.rm-card-left { flex: 1; display: flex; align-items: flex-start; gap: 16px; padding: 20px 22px; }
+.rm-ico { font-size: 34px; flex-shrink: 0; margin-top: 2px; }
+.rm-body { flex: 1; }
+.rm-lieu {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 700; color: var(--mid);
+  background: var(--cream-1); border: 1.5px solid var(--cream-2);
+  border-radius: 20px; padding: 3px 9px;
+  margin-bottom: 7px;
+}
+.rm-card.rm-selected .rm-lieu { background: rgba(232,101,42,0.1); border-color: rgba(232,101,42,0.3); color: var(--orange-dk); }
+.rm-name { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; color: var(--blue); margin-bottom: 4px; }
+.rm-card.rm-selected .rm-name { color: var(--orange-dk); }
+.rm-desc { font-size: 13px; color: var(--mid); line-height: 1.5; margin-bottom: 6px; }
+.rm-detail { font-size: 12px; color: var(--light); line-height: 1.5; font-style: italic; }
+
+.rm-more-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 700; color: var(--blue);
+  background: none; border: none; cursor: pointer; padding: 6px 0 0;
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+.rm-more-btn:hover { color: var(--orange); }
+
+.rm-expand {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(.4,0,.2,1), opacity 0.3s;
+  opacity: 0;
+}
+.rm-expand.open { max-height: 480px; opacity: 1; }
+.rm-expand-inner {
+  padding-top: 14px; margin-top: 10px;
+  border-top: 1.5px solid var(--cream-2);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.rm-card.rm-selected .rm-expand-inner { border-top-color: rgba(232,101,42,0.2); }
+.rm-expand-label { font-size: 10px; font-weight: 700; color: var(--light); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+.rm-expand-val { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+.rm-card-right {
+  width: 125px; flex-shrink: 0;
+  background: var(--cream-0); border-left: 1.5px solid var(--cream-2);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px; padding: 18px 14px;
+}
+.rm-card.rm-selected .rm-card-right { background: rgba(232,101,42,0.06); border-left-color: rgba(232,101,42,0.2); }
+
+.rm-score-wrap { position: relative; width: 64px; height: 64px; }
+.rm-donut { width: 64px; height: 64px; transform: rotate(-90deg); }
+.rm-donut-bg   { stroke: var(--cream-2); }
+.rm-donut-fill { stroke: var(--blue); stroke-linecap: round; transition: stroke-dasharray 0.6s ease; }
+.rm-card.rm-selected .rm-donut-fill { stroke: var(--orange); }
+.rm-score-pct {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: 'Lora', serif; font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.rm-score-label { font-size: 10px; color: var(--light); text-align: center; line-height: 1.3; }
+.rm-tag {
+  font-size: 10px; font-weight: 700; background: var(--blue-lt);
+  color: var(--blue); border-radius: 20px; padding: 3px 10px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.rm-card.rm-selected .rm-tag { background: var(--orange-lt); color: var(--orange-dk); }
+.rm-check-wrap { margin-top: 4px; }
+.rm-check {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--orange); color: #fff;
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(0.7);
+  transition: all 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* Multi-card missions */
+.choice-card.multi-card { position: relative; }
+.choice-card.multi-card.selected { border-color: var(--orange); background: var(--orange-lt); }
+.choice-card.multi-card.selected::after {
+  content: '✓';
+  position: absolute; top: 10px; right: 10px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--orange); color: #fff;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── CONFIRMATION ── */
+.screen-confirm {
+  align-items: flex-start; padding-top: 80px;
+}
+.confirm-ico {
+  font-size: 56px; margin-bottom: 20px;
+}
+.confirm-title {
+  font-family: 'Lora', serif; font-size: 38px; font-weight: 700;
+  color: var(--blue); margin-bottom: 14px; line-height: 1.2;
+}
+.confirm-title em { color: var(--orange); }
+.confirm-sub {
+  font-size: 17px; color: var(--mid); line-height: 1.6;
+  margin-bottom: 40px; max-width: 500px;
+}
+.confirm-steps { display: flex; flex-direction: column; gap: 10px; max-width: 460px; margin-bottom: 40px; }
+.cs-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--white); border: 1.5px solid var(--cream-2);
+  border-radius: 13px; padding: 14px 18px;
+}
+.cs-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--blue-lt); border: 2px solid var(--blue-mid);
+  font-size: 12px; font-weight: 700; color: var(--blue);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.cs-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.cs-sub { font-size: 12px; color: var(--light); }
+
+/* ══════════════════════
+   RESPONSIVE
+══════════════════════ */
+@media (max-width: 900px) {
+  .tunnel-wrap { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .screen { padding: 40px 24px; }
+  .missions-grid { grid-template-columns: 1fr 1fr; }
+  .choices-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="tunnel-wrap">
+
+<!-- ══════════════════════
+     SIDEBAR
+══════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo" style="flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:24px;">
+    <!-- Logo officiel Habitat & Humanisme - utilise l'URL officielle avec fallback SVG inline -->
+    <img src="https://www.habitat-humanisme.org/wp-content/themes/hh/assets/img/global/logo.svg"
+         alt="Habitat &amp; Humanisme"
+         style="width:190px;height:auto;filter:brightness(0) invert(1);"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+    <!-- Fallback SVG fidèle si l'image ne charge pas -->
+    <svg viewBox="0 0 230 72" xmlns="http://www.w3.org/2000/svg" style="width:190px;height:auto;display:none;">
+      <!-- Maison : toit arrondi bleu cyan -->
+      <path d="M8 40 L34 13 L60 40 L60 64 Q60 68 56 68 L12 68 Q8 68 8 64 Z" fill="none" stroke="#00AEEF" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M5 41 L34 10 L63 41" fill="none" stroke="#00AEEF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Silhouette adulte orange -->
+      <circle cx="28" cy="44" r="5" fill="#F47920"/>
+      <path d="M21 68 Q21 55 28 55 Q35 55 35 68" fill="#F47920"/>
+      <!-- Silhouette enfant orange -->
+      <circle cx="44" cy="47" r="3.8" fill="#F47920"/>
+      <path d="M38 68 Q38 57 44 57 Q50 57 50 68" fill="#F47920"/>
+      <!-- Texte "habitat &" -->
+      <text x="74" y="37" font-family="'DM Sans',Arial,sans-serif" font-size="23" font-weight="700" fill="#00AEEF">habitat &amp;</text>
+      <!-- Texte "humanisme" -->
+      <text x="74" y="63" font-family="'DM Sans',Arial,sans-serif" font-size="23" font-weight="700" fill="#00AEEF">humanisme</text>
+    </svg>
+    <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;">Espace bénévoles</span>
+  </div>
+
+  <div class="sidebar-progress-wrap">
+    <div class="sidebar-progress-label">
+      Avancement <span id="progressPct">0%</span>
+    </div>
+    <div class="sidebar-progress-track">
+      <div class="sidebar-progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="steps-nav" id="stepsNav">
+    <!-- JS-generated -->
+  </div>
+
+  <div class="sidebar-footer">
+    <strong>Une question ?</strong>
+    <a href="mailto:benevoles@habitat-humanisme.org">benevoles@habitat-humanisme.org</a><br>
+    <a href="https://www.habitat-humanisme.org/offres-benevolat/">Toutes les offres →</a>
+  </div>
+</aside>
+
+<!-- ══════════════════════
+     MAIN
+══════════════════════ -->
+<main class="main">
+
+<!-- ═══════════════
+     ÉCRAN 0 — ACCUEIL
+═══════════════ -->
+<div class="screen active" id="s0" style="justify-content:center;">
+  <img src="https://www.habitat-humanisme.org/wp-content/themes/hh/assets/img/global/logo.svg"
+       alt="Habitat &amp; Humanisme"
+       style="width:200px;height:auto;margin-bottom:28px;"
+       onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <svg viewBox="0 0 230 72" xmlns="http://www.w3.org/2000/svg" style="width:200px;height:auto;margin-bottom:28px;display:none;">
+    <path d="M8 40 L34 13 L60 40 L60 64 Q60 68 56 68 L12 68 Q8 68 8 64 Z" fill="none" stroke="#00AEEF" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M5 41 L34 10 L63 41" fill="none" stroke="#00AEEF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="28" cy="44" r="5" fill="#F47920"/>
+    <path d="M21 68 Q21 55 28 55 Q35 55 35 68" fill="#F47920"/>
+    <circle cx="44" cy="47" r="3.8" fill="#F47920"/>
+    <path d="M38 68 Q38 57 44 57 Q50 57 50 68" fill="#F47920"/>
+    <text x="74" y="37" font-family="'DM Sans',Arial,sans-serif" font-size="23" font-weight="700" fill="#00AEEF">habitat &amp;</text>
+    <text x="74" y="63" font-family="'DM Sans',Arial,sans-serif" font-size="23" font-weight="700" fill="#00AEEF">humanisme</text>
+  </svg>
+  <div class="q-tag">Bienvenue</div>
+  <h1 class="q-title">Habitat & Humanisme<br>est heureux de vous <em>accueillir.</em></h1>
+  <p class="q-sub">Depuis 40 ans, 6 000 bénévoles s'engagent avec nous pour le logement et l'insertion des personnes en difficulté. Nous allons vous poser quelques questions pour trouver la mission qui vous correspond vraiment.</p>
+  <p class="q-sub" style="font-size:14px;color:var(--light);margin-bottom:0;">5 à 8 minutes · Aucun engagement à ce stade</p>
+  <div class="q-nav" style="margin-top:32px;">
+    <button class="btn-next" onclick="goTo(1)">Commencer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 1 — PRÉNOM
+═══════════════ -->
+<div class="screen" id="s1">
+  <div class="q-tag">Étape 1 · Identité</div>
+  <h2 class="q-title">Pour commencer —<br>comment vous <em>appelez-vous ?</em></h2>
+  <p class="q-sub">Nous aimons nous adresser à chaque bénévole personnellement.</p>
+  <div class="q-input-wrap">
+    <input type="text" id="inputPrenom" class="q-input" placeholder="Votre prénom…" oninput="updatePrenom()" onkeydown="if(event.key==='Enter')goTo(2)">
+    <div class="q-input-sub">Appuyez sur Entrée pour continuer</div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(0)">← Retour</button>
+    <button class="btn-next" id="btnS1" onclick="goTo(2)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 2 — MOTIVATION
+═══════════════ -->
+<div class="screen" id="s2">
+  <div class="q-tag">Étape 2 · Motivation</div>
+  <h2 class="q-title" id="s2Title">Qu'est-ce qui vous<br>amène vers le <em>bénévolat ?</em></h2>
+  <p class="q-sub">Il n'y a pas de bonne ou mauvaise réponse — cela nous aide à vous orienter vers la bonne mission.</p>
+  <div class="choices" id="choicesMotiv">
+    <div class="choice" onclick="selectChoice(this,'motiv')" data-val="logement">
+      <span class="choice-ico">🏠</span>
+      <span class="choice-label">Agir concrètement contre le mal-logement</span>
+      <span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'motiv')" data-val="accompagner">
+      <span class="choice-ico">🤝</span>
+      <span class="choice-label">Accompagner des personnes vers l'autonomie</span>
+      <span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'motiv')" data-val="competence">
+      <span class="choice-ico">🔧</span>
+      <span class="choice-label">Mettre mes compétences au service d'une cause</span>
+      <span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'motiv')" data-val="lien">
+      <span class="choice-ico">💛</span>
+      <span class="choice-label">Recréer du lien social et lutter contre l'isolement</span>
+      <span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'motiv')" data-val="temps">
+      <span class="choice-ico">🕐</span>
+      <span class="choice-label">Donner de mon temps utilement</span>
+      <span class="choice-check"></span>
+    </div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(1)">← Retour</button>
+    <button class="btn-next" id="btnS2" onclick="goTo(3)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 3 — FRÉQUENCE
+═══════════════ -->
+<div class="screen" id="s3">
+  <div class="q-tag">Étape 3 · Disponibilités</div>
+  <h2 class="q-title">À quelle <em>fréquence</em><br>souhaitez-vous vous engager ?</h2>
+  <p class="q-sub">Votre engagement s'adapte entièrement à votre rythme de vie.</p>
+  <div class="choices-grid" id="choicesFreq">
+    <div class="choice-card" onclick="selectChoiceCard(this,'freq')" data-val="hebdo">
+      <span class="choice-card-ico">🔁</span>
+      <div class="choice-card-title">Hebdomadaire</div>
+      <div class="choice-card-desc">Un rendez-vous régulier chaque semaine</div>
+    </div>
+    <div class="choice-card" onclick="selectChoiceCard(this,'freq')" data-val="2mois">
+      <span class="choice-card-ico">📅</span>
+      <div class="choice-card-title">2 fois par mois</div>
+      <div class="choice-card-desc">Un engagement soutenu et raisonnable</div>
+    </div>
+    <div class="choice-card" onclick="selectChoiceCard(this,'freq')" data-val="ponct">
+      <span class="choice-card-ico">⚡</span>
+      <div class="choice-card-title">Ponctuel</div>
+      <div class="choice-card-desc">Sur des missions ciblées ou des événements</div>
+    </div>
+    <div class="choice-card" onclick="selectChoiceCard(this,'freq')" data-val="projet">
+      <span class="choice-card-ico">🏗️</span>
+      <div class="choice-card-title">Par projet</div>
+      <div class="choice-card-desc">Le temps d'une opération immobilière ou d'un chantier</div>
+    </div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(2)">← Retour</button>
+    <button class="btn-next" id="btnS3" onclick="goTo(4)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 4 — MODE + JOURS
+═══════════════ -->
+<div class="screen" id="s4">
+  <div class="q-tag">Étape 4 · Mode d'intervention</div>
+  <h2 class="q-title">Comment souhaitez-vous<br><em>intervenir ?</em></h2>
+  <p class="q-sub">Et quels jours vous conviennent le mieux ?</p>
+  <div class="choices" style="margin-bottom:24px;" id="choicesMode">
+    <div class="choice" onclick="selectChoice(this,'mode')" data-val="presentiel">
+      <span class="choice-ico">🏢</span>
+      <span class="choice-label">En présentiel</span>
+      <span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'mode')" data-val="distance">
+      <span class="choice-ico">💻</span>
+      <span class="choice-label">À distance</span>
+      <span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'mode')" data-val="les2">
+      <span class="choice-ico">🔀</span>
+      <span class="choice-label">Les deux, je suis flexible</span>
+      <span class="choice-check"></span>
+    </div>
+  </div>
+  <p style="font-size:12px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;">Jours disponibles (plusieurs possibles)</p>
+  <div class="day-pills">
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Lun">Lun</div>
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Mar">Mar</div>
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Mer">Mer</div>
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Jeu">Jeu</div>
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Ven">Ven</div>
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Sam">Sam</div>
+    <div class="day-pill" onclick="toggleDay(this)" data-val="Dim">Dim</div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(3)">← Retour</button>
+    <button class="btn-next" id="btnS4" onclick="goTo(5)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 5 — ASSOCIATION LOCALE
+═══════════════ -->
+<div class="screen" id="s5">
+  <div class="q-tag">Étape 5 · Association locale</div>
+  <h2 class="q-title">Dans quelle <em>région</em><br>souhaitez-vous agir ?</h2>
+  <p class="q-sub">Habitat & Humanisme est présent dans 87 départements. Choisissez la zone la plus proche de chez vous.</p>
+  <div class="choices" id="choicesZone">
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Île-de-France">
+      <span class="choice-ico">🗼</span><span class="choice-label">Île-de-France</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Auvergne-Rhône-Alpes">
+      <span class="choice-ico">⛰️</span><span class="choice-label">Auvergne-Rhône-Alpes</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Provence-Alpes-Côte d'Azur">
+      <span class="choice-ico">🌊</span><span class="choice-label">Provence-Alpes-Côte d'Azur</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Occitanie">
+      <span class="choice-ico">☀️</span><span class="choice-label">Occitanie</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Nouvelle-Aquitaine">
+      <span class="choice-ico">🍷</span><span class="choice-label">Nouvelle-Aquitaine</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Grand Est">
+      <span class="choice-ico">🌿</span><span class="choice-label">Grand Est</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Bretagne & Pays de la Loire">
+      <span class="choice-ico">🌊</span><span class="choice-label">Bretagne & Pays de la Loire</span><span class="choice-check"></span>
+    </div>
+    <div class="choice" onclick="selectChoice(this,'zone')" data-val="Autre région">
+      <span class="choice-ico">📍</span><span class="choice-label">Autre région</span><span class="choice-check"></span>
+    </div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(4)">← Retour</button>
+    <button class="btn-next" id="btnS5" onclick="goTo(6)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 6 — COMPÉTENCES
+═══════════════ -->
+<div class="screen" id="s6">
+  <div class="q-tag">Étape 6 · Compétences</div>
+  <h2 class="q-title">Qu'est-ce que vous<br>pouvez <em>apporter ?</em></h2>
+  <p class="q-sub">Sélectionnez une ou plusieurs compétences — vous pouvez en cocher autant que vous souhaitez.</p>
+  <div class="choices" id="choicesComp">
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Immobilier">
+      <span class="choice-ico">🏗️</span><span class="choice-label">Immobilier & travaux</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Accompagnement">
+      <span class="choice-ico">🤝</span><span class="choice-label">Écoute & accompagnement</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Juridique">
+      <span class="choice-ico">⚖️</span><span class="choice-label">Juridique & social</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Finance">
+      <span class="choice-ico">💰</span><span class="choice-label">Finance & comptabilité</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Communication">
+      <span class="choice-ico">📣</span><span class="choice-label">Communication & événementiel</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Bricolage">
+      <span class="choice-ico">🔨</span><span class="choice-label">Bricolage & petits travaux</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Numérique">
+      <span class="choice-ico">💻</span><span class="choice-label">Informatique & numérique</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="RH">
+      <span class="choice-ico">👥</span><span class="choice-label">Ressources humaines</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Animation">
+      <span class="choice-ico">🎨</span><span class="choice-label">Animation & lien social</span><span class="choice-check"></span>
+    </div>
+    <div class="choice multi" onclick="toggleMulti(this,'comp')" data-val="Santé">
+      <span class="choice-ico">❤️</span><span class="choice-label">Santé & bien-être</span><span class="choice-check"></span>
+    </div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(5)">← Retour</button>
+    <button class="btn-next" id="btnS6" onclick="goTo(7)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 7 — DOMAINE DE MISSION
+═══════════════ -->
+<div class="screen" id="s7">
+  <div class="q-tag">Étape 7 · Domaine d'action</div>
+  <h2 class="q-title">Dans quel domaine<br>voulez-vous <em>agir ?</em></h2>
+  <p class="q-sub">Plusieurs choix possibles — vos missions peuvent évoluer au fil de votre engagement.</p>
+  <div class="choices-grid" style="grid-template-columns:1fr 1fr;margin-bottom:36px;">
+    <div class="choice-card multi-card" onclick="toggleMission(this)" data-val="immobilier">
+      <span class="choice-card-ico">🏗️</span>
+      <div class="choice-card-title">Immobilier & habitat</div>
+      <div class="choice-card-desc">Montage de projets, suivi de travaux, gestion locative</div>
+    </div>
+    <div class="choice-card multi-card" onclick="toggleMission(this)" data-val="accompagnement">
+      <span class="choice-card-ico">🤝</span>
+      <div class="choice-card-title">Accompagnement des résidents</div>
+      <div class="choice-card-desc">Soutien quotidien, démarches, insertion sociale</div>
+    </div>
+    <div class="choice-card multi-card" onclick="toggleMission(this)" data-val="bricolage">
+      <span class="choice-card-ico">🔨</span>
+      <div class="choice-card-title">Bricolage & entretien</div>
+      <div class="choice-card-desc">Petits travaux, ateliers, économies d'énergie</div>
+    </div>
+    <div class="choice-card multi-card" onclick="toggleMission(this)" data-val="admin">
+      <span class="choice-card-ico">📋</span>
+      <div class="choice-card-title">Administration & gestion</div>
+      <div class="choice-card-desc">Comptabilité, secrétariat, organisation associative</div>
+    </div>
+    <div class="choice-card multi-card" onclick="toggleMission(this)" data-val="communication">
+      <span class="choice-card-ico">📣</span>
+      <div class="choice-card-title">Communication & collecte</div>
+      <div class="choice-card-desc">Événements, mécénat, épargne solidaire</div>
+    </div>
+    <div class="choice-card multi-card" onclick="toggleMission(this)" data-val="animation">
+      <span class="choice-card-ico">🎨</span>
+      <div class="choice-card-title">Animation & lien social</div>
+      <div class="choice-card-desc">Ateliers, sorties, tiers-lieux, Heure Solidaire</div>
+    </div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(6)">← Retour</button>
+    <button class="btn-next" id="btnS7" onclick="goTo(8)" disabled>Continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 8 — RASSURANCE
+═══════════════ -->
+<div class="screen" id="s8">
+  <div class="q-tag">Avant de continuer</div>
+  <h2 class="q-title">Votre engagement,<br>à votre <em>rythme.</em> 🏠</h2>
+  <p class="q-sub">Quelques points essentiels avant de finaliser votre dossier.</p>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:36px;">
+    <div class="reassurance-item">
+      <div class="reassurance-check">✓</div>
+      <div><div class="reassurance-title">Un engagement souple et modulable</div><div class="reassurance-desc">Quelques heures par mois ou plus — vous définissez votre rythme, et il peut évoluer.</div></div>
+    </div>
+    <div class="reassurance-item">
+      <div class="reassurance-check">✓</div>
+      <div><div class="reassurance-title">Une formation dès le départ</div><div class="reassurance-desc">Vous bénéficiez d'un parcours d'intégration, de formations et de temps de rencontre entre bénévoles.</div></div>
+    </div>
+    <div class="reassurance-item">
+      <div class="reassurance-check">✓</div>
+      <div><div class="reassurance-title">Un référent à vos côtés</div><div class="reassurance-desc">Chaque bénévole est accompagné par un responsable local qui veille à la qualité de votre mission.</div></div>
+    </div>
+    <div class="reassurance-item">
+      <div class="reassurance-check">✓</div>
+      <div><div class="reassurance-title">Couvert par notre assurance</div><div class="reassurance-desc">Votre responsabilité civile est couverte pendant toute la durée de votre mission.</div></div>
+    </div>
+    <div class="reassurance-item">
+      <div class="reassurance-check">✓</div>
+      <div><div class="reassurance-title">Vous pouvez arrêter à tout moment</div><div class="reassurance-desc">Aucun engagement contractuel. Un simple échange avec votre référent suffit.</div></div>
+    </div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(7)">← Retour</button>
+    <button class="btn-next" onclick="goTo(9)">Tout est clair, continuer →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 9 — PROFIL & COORDONNÉES
+═══════════════ -->
+<div class="screen" id="s9">
+  <div class="q-tag">Étape 8 · Profil & coordonnées</div>
+  <h2 class="q-title">Quelques informations<br><em>sur vous</em></h2>
+  <p class="q-sub">Pour finaliser votre dossier et vous contacter rapidement.</p>
+
+  <div class="input-row">
+    <div class="input-col">
+      <label class="input-label">Tranche d'âge</label>
+      <select id="inputAge" class="q-input-sm" onchange="checkS9()">
+        <option value="">—</option>
+        <option>18–30 ans</option>
+        <option>31–50 ans</option>
+        <option>51–65 ans</option>
+        <option>65 ans et +</option>
+      </select>
+    </div>
+    <div class="input-col">
+      <label class="input-label">Expérience bénévole</label>
+      <select id="inputExp" class="q-input-sm" onchange="checkS9()">
+        <option value="">—</option>
+        <option value="oui">Oui, j'ai déjà été bénévole</option>
+        <option value="non">Non, c'est une première</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="input-row">
+    <div class="input-col">
+      <label class="input-label">Email</label>
+      <input type="email" id="inputEmail" class="q-input-sm" placeholder="votre@email.fr" oninput="checkS9()">
+    </div>
+    <div class="input-col">
+      <label class="input-label">Téléphone</label>
+      <input type="tel" id="inputTel" class="q-input-sm" placeholder="06 XX XX XX XX" oninput="checkS9()">
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;">
+    <label class="input-label">Un mot sur vous <span style="font-weight:400;text-transform:none;letter-spacing:0;">(facultatif)</span></label>
+    <textarea id="inputMot" class="q-textarea" rows="3" placeholder="Ce qui vous a amené ici, votre parcours, vos attentes…"></textarea>
+  </div>
+
+  <div class="upload-zone" id="uploadZone" onclick="document.getElementById('cvInput').click()">
+    <span class="upload-ico">📎</span>
+    <div class="upload-label">Joindre votre CV <span style="font-weight:400;color:var(--light)">(facultatif)</span></div>
+    <div class="upload-sub">PDF, Word · max 5 Mo</div>
+    <div class="upload-filename" id="uploadFilename"></div>
+  </div>
+  <input type="file" id="cvInput" accept=".pdf,.doc,.docx" onchange="handleFile(this)">
+
+  <div class="q-nav" style="margin-top:24px;">
+    <button class="btn-back" onclick="goTo(8)">← Retour</button>
+    <button class="btn-next" id="btnS9" onclick="goTo(10)" disabled>Trouver ma mission →</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 10 — MATCHING
+═══════════════ -->
+<div class="screen screen-matching" id="s10">
+  <div class="matching-scene">
+    <div class="matching-brain">🏠</div>
+    <div class="matching-bubble mb-1" id="mb1"></div>
+    <div class="matching-bubble mb-2" id="mb2"></div>
+    <div class="matching-bubble mb-3" id="mb3"></div>
+    <div class="matching-bubble mb-4" id="mb4"></div>
+    <div class="matching-bubble mb-5" id="mb5"></div>
+    <div class="matching-bubble mb-6" id="mb6"></div>
+  </div>
+  <div class="matching-progress-track">
+    <div class="matching-progress-bar" id="matchingBar"></div>
+  </div>
+  <h2 class="matching-title" id="matchingTitle">
+    Lecture de votre profil<span class="matching-dots"><span class="md"></span><span class="md"></span><span class="md"></span></span>
+  </h2>
+  <p class="matching-sub" id="matchingSub">Nous analysons vos réponses pour trouver vos meilleures missions</p>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 11 — RÉSULTATS
+═══════════════ -->
+<div class="screen" id="s11">
+  <div class="q-tag">Vos missions compatibles</div>
+  <h2 class="q-title" id="s11Title">Voici les missions<br>qui vous <em>correspondent</em></h2>
+  <p class="q-sub">Sélectionnez une ou plusieurs missions. Notre équipe locale affinera avec vous lors du premier contact.</p>
+  <div id="resultMissionsGrid" style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;"></div>
+  <div class="q-nav">
+    <button class="btn-back" onclick="goTo(9)">← Modifier mon profil</button>
+    <button class="btn-next" id="btnConfirm" onclick="goTo(12)" disabled>Confirmer et envoyer ✓</button>
+  </div>
+</div>
+
+<!-- ═══════════════
+     ÉCRAN 12 — CONFIRMATION
+═══════════════ -->
+<div class="screen screen-confirm" id="s12">
+  <div class="confirm-ico">🏠</div>
+  <h2 class="confirm-title" id="confirmTitle"><em>Merci</em> !</h2>
+  <p class="confirm-sub" id="confirmSub">
+    Votre profil a bien été transmis à votre association locale Habitat & Humanisme. Un email de confirmation vient de vous être envoyé.
+  </p>
+  <div class="confirm-steps">
+    <div class="cs-item">
+      <div class="cs-num">1</div>
+      <div class="cs-body">
+        <div class="cs-title">Votre dossier est examiné</div>
+        <div class="cs-sub">Le responsable bénévoles de votre association locale revient vers vous sous 48h.</div>
+      </div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-num">2</div>
+      <div class="cs-body">
+        <div class="cs-title">Un appel pour faire connaissance</div>
+        <div class="cs-sub">Un premier échange téléphonique pour affiner vos envies et disponibilités.</div>
+      </div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-num">3</div>
+      <div class="cs-body">
+        <div class="cs-title">Réunion d'accueil dans votre association</div>
+        <div class="cs-sub">Vous rencontrez l'équipe, participez à une journée d'intégration et convenez de votre mission.</div>
+      </div>
+    </div>
+  </div>
+  <a href="https://www.habitat-humanisme.org/benevolat/" style="text-decoration:none;">
+    <button class="btn-next">Découvrir toutes nos missions 🏠</button>
+  </a>
+</div>
+
+</main>
+</div>
+
+<script>
+// ══════════════════════════════════
+// DATA & STATE
+// ══════════════════════════════════
+const STATE = {
+  prenom: '', motiv: '', freq: '', mode: '',
+  jours: [], zone: '', comp: [],
+  age: '', exp: '', email: '', tel: '', mot: '', cv: null
+};
+
+const STEPS = [
+  { id: 0,  title: 'Accueil',             sub: 'Bienvenue' },
+  { id: 1,  title: 'Votre prénom',        sub: 'Identité' },
+  { id: 2,  title: 'Motivation',          sub: 'Ce qui vous anime' },
+  { id: 3,  title: 'Fréquence',           sub: 'Disponibilités' },
+  { id: 4,  title: 'Mode & jours',        sub: 'Organisation' },
+  { id: 5,  title: 'Association locale',  sub: 'Votre territoire' },
+  { id: 6,  title: 'Compétences',         sub: 'Ce que vous apportez' },
+  { id: 7,  title: 'Domaine d\'action',   sub: 'Type d\'engagement' },
+  { id: 8,  title: 'Cadre & garanties',   sub: 'Avant de continuer' },
+  { id: 9,  title: 'Profil & contact',    sub: 'Coordonnées' },
+  { id: 10, title: 'Matching…',           sub: 'Analyse en cours' },
+  { id: 11, title: 'Votre mission',       sub: 'Résultats' },
+  { id: 12, title: 'Confirmé !',          sub: 'C\'est parti' },
+];
+
+const MISSIONS = [
+  {
+    ico:'🏗️', name:'Bénévole suivi de chantier',
+    desc:'Suivi technique des projets immobiliers d\'Habitat & Humanisme, en lien avec les architectes et entreprises.',
+    detail:'Vous intervenez comme maître d\'ouvrage bénévole à toutes les étapes : pré-étude, suivi des travaux, réception de chantier (OPR/OPL), coordination avec la Foncière H&H.',
+    taches:['Suivi des chantiers de rénovation ou construction', 'Gestion des relations avec les prestataires', 'Participation aux réceptions de travaux', 'Conseil aux équipes sur les aspects techniques'],
+    profil:'Expérience en maîtrise d\'ouvrage, bâtiment ou immobilier. Disponibilité selon l\'avancement des projets.',
+    freq:['hebdo','2mois','projet'], mode:['presentiel'],
+    motiv:['logement','competence'], comp:['Immobilier'],
+    lieu:'Chantiers & association locale', engagement:'Selon projets', public:'Équipe technique & salariés',
+    tag:'Immobilier'
+  },
+  {
+    ico:'🤝', name:'Bénévole accompagnant',
+    desc:'Favoriser l\'autonomie et le mieux-être des personnes logées dans leur installation et leur insertion.',
+    detail:'C\'est une « aventure humaine » vécue ensemble. Vous accompagnez les résidents dans leur quotidien, leurs démarches et la création de liens dans leur nouveau quartier.',
+    taches:['Aide à l\'installation dans le logement', 'Accompagnement dans les démarches administratives', 'Visites de voisinage et sorties', 'Soutien à la construction du projet de vie'],
+    profil:'Sens de l\'écoute, bienveillance, empathie. Capacité à côtoyer des personnes en situation de fragilité. Aucune expérience préalable requise.',
+    freq:['hebdo','2mois'], mode:['presentiel','les2'],
+    motiv:['accompagner','lien','temps'], comp:['Accompagnement'],
+    lieu:'Logements & résidences H&H', engagement:'2–4h / semaine', public:'Familles et personnes isolées logées',
+    tag:'Humain'
+  },
+  {
+    ico:'🔨', name:'Bénévole bricoleur',
+    desc:'Petits travaux de bricolage et d\'entretien dans les logements des locataires d\'Habitat & Humanisme.',
+    detail:'Vous visitez les logements pour évaluer les besoins, réalisez des interventions légères et contribuez à la qualité de vie des résidents. Ambiance conviviale garantie.',
+    taches:['Visite de logements en vue de travaux annuels', 'Petites réparations et entretien courant', 'Suivi des entreprises prestataires si besoin', 'Ateliers bricolage et économies d\'énergie avec les résidents'],
+    profil:'Vous aimez bricoler et mettre vos mains à l\'ouvrage. Compétences en plomberie, électricité légère, menuiserie ou peinture bienvenues. Permis B apprécié.',
+    freq:['hebdo','2mois','ponct'], mode:['presentiel'],
+    motiv:['logement','competence','temps'], comp:['Bricolage'],
+    lieu:'Logements du parc immobilier local', engagement:'1–2 demi-journées / mois', public:'Locataires H&H',
+    tag:'Pratique'
+  },
+  {
+    ico:'💰', name:'Bénévole comptable',
+    desc:'Appui comptable et financier pour soutenir le pôle administration des finances de l\'association.',
+    detail:'Vous aidez à tenir à jour la comptabilité, à contrôler les règlements et à fiabiliser la gestion financière de l\'association dans le respect des règles de bonne gestion.',
+    taches:['Saisie des pièces comptables (logiciel SAGE, formation possible)', 'Contrôle et règlement des engagements financiers', 'Appui au trésorier et aux salariés', 'Participation aux clôtures et bilans annuels'],
+    profil:'Expérience comptable souhaitée (pas besoin d\'être expert·e). Maîtrise du Pack Office et idéalement de SAGE. Vous cherchez à mettre vos compétences au service d\'une cause solidaire.',
+    freq:['hebdo','2mois'], mode:['presentiel','distance','les2'],
+    motiv:['logement','competence'], comp:['Finance'],
+    lieu:'Siège de l\'association', engagement:'Quelques heures / semaine', public:'Équipe administrative',
+    tag:'Gestion'
+  },
+  {
+    ico:'📣', name:'Bénévole chargé·e de communication',
+    desc:'Développer la visibilité de l\'association auprès du grand public, des médias et des partenaires locaux.',
+    detail:'Vous contribuez à faire connaître l\'action d\'Habitat & Humanisme et à recruter de nouveaux bénévoles, donateurs et sympathisants.',
+    taches:['Rédaction d\'articles et communiqués de presse', 'Animation des réseaux sociaux', 'Organisation de forums et événements locaux', 'Relations avec les médias et partenaires', 'Élaboration de supports de communication'],
+    profil:'Expérience en communication, journalisme ou marketing appréciée. Bon sens relationnel, plume fluide, pragmatisme et sens de l\'organisation.',
+    freq:['2mois','ponct'], mode:['presentiel','distance','les2'],
+    motiv:['logement','lien','temps','competence'], comp:['Communication'],
+    lieu:'Association locale', engagement:'Quelques heures / mois', public:'Grand public & médias',
+    tag:'Visibilité'
+  },
+  {
+    ico:'🎨', name:'Bénévole animation & lien social',
+    desc:'Proposer des activités culturelles et collectives pour enrichir le quotidien des résidents et recréer du lien.',
+    detail:'Au sein de nos pensions de famille, résidences sociales et tiers-lieux solidaires, vous animez des moments de partage ouverts sur le quartier.',
+    taches:['Organisation d\'ateliers créatifs, culturels ou de jardinage', 'Animation de sorties et d\'événements (Heure Solidaire…)', 'Développement de projets culturels avec les résidents', 'Création de liens entre résidents et voisinage'],
+    profil:'Vous aimez animer, partager, créer du lien. Compétences artistiques, culturelles ou sportives bienvenues. Dynamisme et bienveillance avant tout.',
+    freq:['hebdo','2mois','ponct'], mode:['presentiel'],
+    motiv:['lien','accompagner','temps'], comp:['Animation','Accompagnement'],
+    lieu:'Tiers-lieux, pensions de famille, résidences', engagement:'1–2h / semaine', public:'Résidents & habitants du quartier',
+    tag:'Convivialité'
+  },
+  {
+    ico:'👥', name:'Bénévole RH & vie associative',
+    desc:'Soutenir l\'intégration, l\'accueil et la fidélisation des bénévoles au sein de l\'association.',
+    detail:'Vous aidez à structurer et animer la communauté bénévole, un rôle clé pour la vitalité du Mouvement.',
+    taches:['Accueil et intégration des nouveaux bénévoles', 'Participation au parcours de formation', 'Suivi et animation de la vie associative', 'Appui à l\'organisation des réunions et AG'],
+    profil:'Expérience en RH, management ou coordination appréciée. Sens de l\'organisation, goût du travail en équipe et bienveillance.',
+    freq:['hebdo','2mois'], mode:['presentiel','distance','les2'],
+    motiv:['competence','logement','lien'], comp:['RH','Numérique'],
+    lieu:'Siège de l\'association', engagement:'Quelques heures / semaine', public:'Équipe bénévole',
+    tag:'Organisation'
+  },
+];
+
+let currentScreen = 0;
+
+// ══════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════
+function goTo(n) {
+  if (n === 10) { startMatching(); return; }
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  currentScreen = n;
+  updateSidebar(n);
+  window.scrollTo(0, 0);
+  if (n === 11) buildResult();
+  if (n === 12) buildConfirm();
+  if (n === 2 && STATE.prenom) {
+    document.getElementById('s2Title').innerHTML =
+      `${STATE.prenom}, qu'est-ce qui vous<br>amène vers le <em>bénévolat ?</em>`;
+  }
+}
+
+// ══════════════════════════════════
+// SIDEBAR
+// ══════════════════════════════════
+function updateSidebar(active) {
+  const nav = document.getElementById('stepsNav');
+  const total = STEPS.length - 1;
+  const pct = active === 0 ? 0 : Math.round((active / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  nav.innerHTML = STEPS.filter(s => s.id > 0).map(s => {
+    let cls = '';
+    if (s.id < active) cls = 'done';
+    else if (s.id === active) cls = 'active';
+    return `
+      <div class="step-nav-item ${cls}">
+        <div class="snav-dot">${cls === 'done' ? '' : (cls === 'active' ? '' : s.id)}</div>
+        <div class="snav-body">
+          <div class="snav-title">${s.title}</div>
+          <div class="snav-sub">${s.sub}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════
+// CHOIX UNIQUES
+// ══════════════════════════════════
+function selectChoice(el, key) {
+  el.parentElement.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  STATE[key] = el.dataset.val;
+  const btnMap = { motiv:'btnS2', mode:'btnS4', zone:'btnS5' };
+  if (btnMap[key]) { const b = document.getElementById(btnMap[key]); if(b) b.disabled = false; }
+  if (key === 'mode') checkS4();
+}
+
+function selectChoiceCard(el, key) {
+  el.parentElement.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  STATE[key] = el.dataset.val;
+  const btnMap = { freq:'btnS3' };
+  if (btnMap[key]) document.getElementById(btnMap[key]).disabled = false;
+}
+
+// ══════════════════════════════════
+// MISSIONS MULTI-SELECT
+// ══════════════════════════════════
+const selectedMissions = [];
+function toggleMission(el) {
+  el.classList.toggle('selected');
+  const val = el.dataset.val;
+  const idx = selectedMissions.indexOf(val);
+  if (el.classList.contains('selected')) { if (idx === -1) selectedMissions.push(val); }
+  else { if (idx > -1) selectedMissions.splice(idx, 1); }
+  document.getElementById('btnS7').disabled = selectedMissions.length === 0;
+}
+
+// ══════════════════════════════════
+// CHOIX MULTIPLES (compétences)
+// ══════════════════════════════════
+function toggleMulti(el, key) {
+  el.classList.toggle('selected');
+  const val = el.dataset.val;
+  if (el.classList.contains('selected')) { if (!STATE[key].includes(val)) STATE[key].push(val); }
+  else { STATE[key] = STATE[key].filter(v => v !== val); }
+  document.getElementById('btnS6').disabled = STATE.comp.length === 0;
+}
+
+function toggleDay(el) {
+  el.classList.toggle('selected');
+  const val = el.dataset.val;
+  if (el.classList.contains('selected')) { if (!STATE.jours.includes(val)) STATE.jours.push(val); }
+  else { STATE.jours = STATE.jours.filter(v => v !== val); }
+  checkS4();
+}
+
+function checkS4() {
+  document.getElementById('btnS4').disabled = !(STATE.mode && STATE.jours.length > 0);
+}
+
+// ══════════════════════════════════
+// PRÉNOM
+// ══════════════════════════════════
+function updatePrenom() {
+  const val = document.getElementById('inputPrenom').value.trim();
+  STATE.prenom = val;
+  document.getElementById('btnS1').disabled = val.length < 2;
+}
+
+// ══════════════════════════════════
+// PROFIL & COORDONNÉES
+// ══════════════════════════════════
+function checkS9() {
+  const age = document.getElementById('inputAge').value;
+  const exp = document.getElementById('inputExp').value;
+  const email = document.getElementById('inputEmail').value.trim();
+  const tel = document.getElementById('inputTel').value.trim();
+  STATE.age = age; STATE.exp = exp; STATE.email = email; STATE.tel = tel;
+  STATE.mot = document.getElementById('inputMot').value.trim();
+  document.getElementById('btnS9').disabled = !(age && exp && email && tel);
+}
+
+function handleFile(input) {
+  if (input.files.length > 0) {
+    STATE.cv = input.files[0].name;
+    document.getElementById('uploadZone').classList.add('has-file');
+    document.getElementById('uploadFilename').textContent = '📄 ' + STATE.cv;
+  }
+}
+
+// ══════════════════════════════════
+// MATCHING ANIMATION
+// ══════════════════════════════════
+function startMatching() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s10').classList.add('active');
+  currentScreen = 10;
+  updateSidebar(10);
+  window.scrollTo(0, 0);
+
+  const freqLabel = { hebdo:'Hebdomadaire', '2mois':'2× / mois', ponct:'Ponctuel', projet:'Par projet' };
+  const modeLabel = { presentiel:'Présentiel', distance:'À distance', les2:'Flexible' };
+
+  const keywords = [
+    STATE.prenom || 'Bénévole',
+    freqLabel[STATE.freq] || 'Disponibilités',
+    STATE.zone || 'Région',
+    modeLabel[STATE.mode] || 'Mode',
+    STATE.comp[0] || 'Compétences',
+    STATE.comp[1] || 'Engagement',
+  ];
+
+  const phrases = [
+    'Lecture de votre profil',
+    'Analyse de vos compétences',
+    'Exploration des missions locales',
+    'Calcul de compatibilité',
+    'Sélection des meilleures missions',
+  ];
+
+  const bubbleIds = ['mb1','mb2','mb3','mb4','mb5','mb6'];
+  const bar = document.getElementById('matchingBar');
+  const title = document.getElementById('matchingTitle');
+  const sub = document.getElementById('matchingSub');
+  const dotHtml = '<span class="matching-dots"><span class="md"></span><span class="md"></span><span class="md"></span></span>';
+
+  bubbleIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.textContent = keywords[i] || '';
+    setTimeout(() => el.classList.add('visible'), 300 + i * 360);
+  });
+
+  const totalDuration = 4000;
+  phrases.forEach((phrase, i) => {
+    setTimeout(() => {
+      title.innerHTML = phrase + dotHtml;
+      bar.style.width = ((i + 1) / phrases.length * 85) + '%';
+    }, i * (totalDuration / phrases.length));
+  });
+
+  setTimeout(() => {
+    bubbleIds.forEach(id => document.getElementById(id).classList.add('fading'));
+    bar.style.width = '100%';
+    title.innerHTML = 'Missions trouvées ! 🏠';
+    sub.textContent = 'Voici vos résultats personnalisés';
+    setTimeout(() => goTo(11), 800);
+  }, totalDuration + 200);
+}
+
+// ══════════════════════════════════
+// RÉSULTAT — MISSIONS SCORÉES
+// ══════════════════════════════════
+const selectedResultMissions = [];
+
+function scoreMission(m) {
+  let score = 0; let max = 0;
+  max += 3; if (m.motiv.includes(STATE.motiv)) score += 3;
+  m.comp.forEach(c => { max += 2; if (STATE.comp.includes(c)) score += 2; });
+  max += 2; if (m.freq.includes(STATE.freq)) score += 2;
+  max += 2; if (m.mode.includes(STATE.mode)) score += 2;
+  return Math.min(100, Math.round((score / max) * 100));
+}
+
+function toggleResultMission(card, name) {
+  card.classList.toggle('rm-selected');
+  const idx = selectedResultMissions.indexOf(name);
+  if (card.classList.contains('rm-selected')) { if (idx === -1) selectedResultMissions.push(name); }
+  else { if (idx > -1) selectedResultMissions.splice(idx, 1); }
+  document.getElementById('btnConfirm').disabled = selectedResultMissions.length === 0;
+}
+
+function buildResult() {
+  if (STATE.prenom) {
+    document.getElementById('s11Title').innerHTML =
+      `${STATE.prenom}, voici les missions<br>qui vous <em>correspondent</em>`;
+  }
+  const scored = MISSIONS.map(m => ({ ...m, pct: scoreMission(m) }))
+    .sort((a, b) => b.pct - a.pct).slice(0, 4);
+
+  const matchLabel = pct => {
+    if (pct >= 80) return { label: '✨ Excellente correspondance', cls: 'match-top' };
+    if (pct >= 60) return { label: '👍 Bonne correspondance', cls: 'match-good' };
+    return { label: '🔎 Correspondance partielle', cls: 'match-ok' };
+  };
+
+  const freqLabel2 = { hebdo:'Hebdomadaire', '2mois':'2× par mois', ponct:'Ponctuel', projet:'Par projet' };
+  const modeLabel2 = { presentiel:'Présentiel', distance:'À distance', les2:'Flexible' };
+
+  const grid = document.getElementById('resultMissionsGrid');
+  grid.innerHTML = scored.map((m, i) => {
+    const ml = matchLabel(m.pct);
+    const isTop = i === 0;
+    const uid = 'rm_' + i;
+    return `
+    <div class="rm-card ${isTop ? 'rm-card-top' : ''}" id="${uid}">
+      <div class="rm-card-left" onclick="toggleResultMission(document.getElementById('${uid}'), '${m.name}')">
+        <div class="rm-ico">${m.ico}</div>
+        <div class="rm-body">
+          <div class="rm-lieu">📍 ${m.lieu}</div>
+          <div class="rm-name">${m.name}</div>
+          <div class="rm-desc">${m.desc}</div>
+          <div class="rm-detail">${m.detail}</div>
+          <button class="rm-more-btn" onclick="event.stopPropagation(); toggleExpand('${uid}_exp')">En savoir plus ↓</button>
+          <div class="rm-expand" id="${uid}_exp">
+            <div class="rm-expand-inner" style="grid-template-columns:1fr;gap:14px;">
+              <div>
+                <div class="rm-expand-label">Vos missions principales</div>
+                <ul style="margin:6px 0 0 4px;padding-left:14px;font-size:13px;color:var(--ink);line-height:1.7;">
+                  ${m.taches.map(t=>`<li>${t}</li>`).join('')}
+                </ul>
+              </div>
+              <div>
+                <div class="rm-expand-label">Profil recherché</div>
+                <div class="rm-expand-val" style="font-weight:400;font-size:13px;color:var(--mid);line-height:1.6;">${m.profil}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div><div class="rm-expand-label">Engagement</div><div class="rm-expand-val">${m.engagement}</div></div>
+                <div><div class="rm-expand-label">Mode</div><div class="rm-expand-val">${m.mode.map(mo => modeLabel2[mo]||mo).join(' · ')}</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rm-card-right" onclick="toggleResultMission(document.getElementById('${uid}'), '${m.name}')">
+        <div class="rm-score-wrap">
+          <svg class="rm-donut" viewBox="0 0 36 36">
+            <circle class="rm-donut-bg" cx="18" cy="18" r="15.915" fill="none" stroke-width="3"/>
+            <circle class="rm-donut-fill" cx="18" cy="18" r="15.915" fill="none" stroke-width="3"
+              stroke-dasharray="${m.pct} ${100 - m.pct}" stroke-dashoffset="25"/>
+          </svg>
+          <div class="rm-score-pct">${m.pct}%</div>
+        </div>
+        <div class="rm-score-label">de compatibilité</div>
+        <span class="rm-tag">${m.tag}</span>
+        <div class="rm-check-wrap"><div class="rm-check">✓</div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  selectedResultMissions.length = 0;
+  document.getElementById('btnConfirm').disabled = true;
+}
+
+function toggleExpand(id) {
+  const el = document.getElementById(id);
+  const btn = el.previousElementSibling;
+  const isOpen = el.classList.toggle('open');
+  btn.textContent = isOpen ? 'Réduire ↑' : 'En savoir plus ↓';
+}
+
+// ══════════════════════════════════
+// CONFIRMATION
+// ══════════════════════════════════
+function buildConfirm() {
+  if (STATE.prenom) {
+    document.getElementById('confirmTitle').innerHTML = `<em>Merci ${STATE.prenom} !</em>`;
+    document.getElementById('confirmSub').textContent =
+      `Votre profil a bien été transmis à votre association Habitat & Humanisme. Un email de confirmation vient d'être envoyé à ${STATE.email}.`;
+  }
+}
+
+// INIT
+updateSidebar(0);
+</script>
+</body>
+</html>
